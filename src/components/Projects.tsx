@@ -75,7 +75,7 @@ export function Projects({ index, onProject }: { index: number; onProject: (inde
 
 	useEffect(()=>{
     if(previous<0)return
-    const timer=window.setTimeout(()=>setPrevious(-1),960)
+    const timer=window.setTimeout(()=>setPrevious(-1),1100)
     return ()=>window.clearTimeout(timer)
  },[previous,selected])
 
@@ -139,6 +139,7 @@ export function Projects({ index, onProject }: { index: number; onProject: (inde
 	}
 
 	function close() {
+  section.current?.scrollTo({top:0,behavior:"instant"})
   setPrevious(selected)
 		setOpen(false)
 		if (fragmentIndex(location.hash) >= 0) history.replaceState(history.state, '', '#projects')
@@ -171,7 +172,7 @@ export function Projects({ index, onProject }: { index: number; onProject: (inde
 		</div>
 		<div className="file-index">
 
-       <div className="file-scene folio archive" data-open={open} onKeyDown={escape}>
+       <div className="file-scene folio archive" data-open={open} data-swap={open&&previous>=0||undefined} onKeyDown={escape}>
         <div className="files" ref={tabs} role="tablist" aria-label="Projects">
          {PROJECTS.map((project,i)=>{
           const current=open&&selected===i
@@ -187,8 +188,17 @@ export function Projects({ index, onProject }: { index: number; onProject: (inde
         </div>
         <div className="pocket">
          <button type="button" className="cover-open" hidden={open} onClick={()=>{choose(selected);focusTab(selected)}} aria-label="Open projects">
-           <span className="file-imprint"><span aria-hidden="true">✳</span><span>Ouden<br/>Selected work</span></span>
-           <span className="foil-main"><span>Projects</span><small>01 — 05</small></span>
+           <span className="evidence" aria-hidden="true">
+             <span className="proof-print print-rail"><img loading="lazy" decoding="async" src={trainFrames[7]} alt=""/><small>GoEdit</small></span>
+             <span className="proof-print print-time"><img loading="lazy" decoding="async" src={root+'projects/chronly.webp'} alt=""/><small>chronly</small></span>
+             <span className="proof-print print-exam"><img loading="lazy" decoding="async" src={root+'projects/physics-ai.webp'} alt=""/><small>physics.ai</small></span>
+             <span className="proof-print print-shop"><img loading="lazy" decoding="async" src={root+'projects/nymphe.png'} alt=""/><small>Nymph</small></span>
+             <span className="memo local">Keep it local.<br/><u>SQLite</u></span>
+             <span className="memo test">Solve it twice.<br/>Check the answer!</span>
+             <span className="memo export">4K or 720p?<br/>Export as MP4.</span>
+             <span className="impression">Ouden.dev<br/><b>01 — 05</b></span>
+             <span className="foil-main"><span>Projects</span></span>
+           </span>
          </button>
          <div className="file-switch" hidden={!open}>
           {PROJECTS.map((project,i)=><button type="button" key={project.name} aria-pressed={i===selected} onClick={()=>choose(i)}>{label(project)}</button>)}
