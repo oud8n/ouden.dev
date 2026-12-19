@@ -1,8 +1,8 @@
 $ease: cubic-bezier(0.16, 1, 0.3, 1);
 
 :root {
-	--green-rgb: 22 140 76;
-	--amber-rgb: 196 120 0;
+	--green-rgb: 19 108 64;
+	--amber-rgb: 133 80 0;
 }
 
 html.dark-theme {
@@ -14,6 +14,61 @@ html.dark-theme {
 html.dark-theme {
 	--green: rgb(var(--green-rgb));
 	--amber: rgb(var(--amber-rgb));
+	--bg: var(--p);
+	--border: color-mix(in srgb, var(--ink) 23%, var(--p));
+	--border-strong: var(--line);
+	--surface: var(--sheet);
+	--muted: color-mix(in srgb, var(--ink) 82%, var(--p));
+	--muted-2: var(--gray);
+	--red-dim: color-mix(in srgb, var(--red) 12%, var(--p));
+}
+
+*, *::before, *::after {
+	box-sizing: border-box;
+}
+
+body, h1, h2, h3, p, figure, pre, ol, ul, dl, dd {
+	margin: 0;
+}
+
+body {
+	font-family: var(--mono);
+	color: var(--ink);
+	background: var(--bg);
+	-webkit-font-smoothing: antialiased;
+}
+
+button, input, textarea { font: inherit; }
+a { color: inherit; text-decoration: none; }
+::selection { color: var(--p); background: var(--spot); }
+:focus-visible { outline: 2px solid var(--spot); outline-offset: 3px; }
+
+.note-skip {
+	position: fixed;
+	inset: 0 auto auto 0;
+	z-index: 70;
+	padding: 12px 16px;
+	background: var(--ink);
+	color: var(--p);
+	clip-path: inset(50%);
+	&:focus { clip-path: none; }
+}
+
+.text-link {
+	text-decoration: underline;
+	text-decoration-color: var(--spot);
+	text-underline-offset: .2em;
+	transition: color var(--motion-fast) var(--ease-ui);
+	&:is(:hover, :focus-visible) { color: var(--spot); }
+}
+
+.highlight { color: var(--spot); }
+
+.chip {
+	padding: 4px 8px;
+	border: 1px solid var(--border);
+	font: 11px/1.35 var(--mono);
+	color: var(--muted-2);
 }
 
 .note-progress {
@@ -33,8 +88,7 @@ html.dark-theme {
 	justify-content: space-between;
 	align-items: center;
 	padding: 18px 16px;
-	background: rgb(var(--bg-rgb) / 0.82);
-	backdrop-filter: blur(12px);
+	background: var(--bg);
 	border-bottom: 1px solid var(--border);
 
 	@media (min-width: 640px) {
@@ -43,6 +97,7 @@ html.dark-theme {
 }
 
 .note-brand {
+	font-family: var(--caption);
 	font-weight: 700;
 	font-size: 15px;
 }
@@ -58,9 +113,8 @@ html.dark-theme {
 	font-size: 13px;
 	color: var(--muted);
 
-	a:hover {
-		color: var(--red);
-	}
+	a { transition: color var(--motion-fast) var(--ease-ui); }
+	a:is(:hover, :focus-visible) { color: var(--red); }
 }
 
 .note-theme {
@@ -70,7 +124,14 @@ html.dark-theme {
 	background: transparent;
 	color: var(--ink);
 	cursor: pointer;
-	font-size: 15px;
+	display: grid;
+	place-items: center;
+	transition: color var(--motion-fast) var(--ease-ui), border-color var(--motion-fast) var(--ease-ui), background-color var(--motion-fast) var(--ease-ui);
+
+	&:is(:hover, :focus-visible) { color: var(--spot); border-color: var(--spot); background-color: var(--surface); }
+	span { display: block; width: 15px; height: 15px; border: 1.5px solid currentColor; border-radius: 50%; background: linear-gradient(90deg, currentColor 50%, transparent 50%); }
+	&[aria-pressed='true'] span { transform: rotate(180deg); }
+	@media (prefers-reduced-motion: no-preference) { span { transition: transform var(--motion-medium) var(--ease-ui); } }
 }
 
 .note {
@@ -92,18 +153,20 @@ html.dark-theme {
 }
 
 .note-title {
+	overflow-wrap: anywhere;
 	margin: 18px 0 22px;
-	font-family: 'Inter', sans-serif;
+	font-family: var(--face);
 	font-weight: 800;
-	font-size: clamp(36px, 7vw, 64px);
+	font-size: clamp(32px, 6vw, 57px);
 	line-height: 1.05;
 	letter-spacing: -0.03em;
 	animation: noteIn 0.9s $ease 0.08s backwards;
 }
 
 .note-lead {
-	font-size: 17px;
-	line-height: 1.75;
+	font-family: var(--book);
+	font-size: clamp(22px, 3vw, 29px);
+	line-height: 1.35;
 	color: var(--muted);
 	padding-bottom: 40px;
 	border-bottom: 1px solid var(--border);
@@ -118,10 +181,17 @@ html.dark-theme {
 }
 
 .note-body {
+	overflow-wrap: break-word;
 	padding-top: 32px;
 	font-size: 15.5px;
 	line-height: 1.85;
-	color: rgb(var(--ink-rgb) / 0.82);
+	color: var(--muted);
+
+	> p, > ol, > ul {
+		font-family: var(--book);
+		font-size: clamp(19px, 2.2vw, 22px);
+		line-height: 1.5;
+	}
 
 	> p {
 		margin: 18px 0;
@@ -132,7 +202,7 @@ html.dark-theme {
 	}
 
 	em {
-		font-family: 'Fraunces', serif;
+		font-family: var(--book);
 		font-style: italic;
 		color: var(--ink);
 	}
@@ -152,9 +222,9 @@ html.dark-theme {
 		align-items: baseline;
 		gap: 14px;
 		margin: 72px 0 8px;
-		font-family: 'Inter', sans-serif;
+		font-family: var(--face);
 		font-weight: 800;
-		font-size: clamp(24px, 4vw, 32px);
+		font-size: clamp(20px, 3.5vw, 30px);
 		letter-spacing: -0.02em;
 		line-height: 1.2;
 		color: var(--ink);
@@ -162,7 +232,7 @@ html.dark-theme {
 }
 
 .h-num {
-	font-family: 'JetBrains Mono', monospace;
+	font-family: var(--mono);
 	font-size: 13px;
 	font-weight: 500;
 	color: var(--red);
@@ -476,7 +546,7 @@ html.dark-theme {
 	background: repeating-linear-gradient(
 		-45deg,
 		transparent 0 6px,
-		rgb(var(--ink-rgb) / 0.07) 6px 8px
+		color-mix(in srgb, var(--ink) 7%, transparent) 6px 8px
 	);
 	border-left: 1px solid var(--border);
 	border-right: 1px solid var(--border);
@@ -623,7 +693,7 @@ html.dark-theme {
 }
 
 .defaults-num {
-	font-family: 'Inter', sans-serif;
+	font-family: var(--face);
 	font-weight: 800;
 	font-size: 44px;
 	line-height: 1;
@@ -1456,7 +1526,7 @@ html.dark-theme {
 
 .graph-label,
 .graph-tick {
-	font-family: 'JetBrains Mono', monospace;
+	font-family: var(--mono);
 	font-size: 10px;
 	fill: var(--muted);
 }
@@ -1483,7 +1553,7 @@ html.dark-theme {
 .fall-fill {
 	position: absolute;
 	inset: 0 auto 0 0;
-	background: linear-gradient(90deg, rgb(var(--green-rgb) / 0.35), rgb(var(--amber-rgb) / 0.4) 70%, rgb(var(--red-rgb) / 0.5));
+	background: linear-gradient(90deg, rgb(var(--green-rgb) / 0.35), rgb(var(--amber-rgb) / 0.4) 70%, color-mix(in srgb, var(--red) 50%, transparent));
 }
 
 .fall-deadline,
@@ -1509,13 +1579,34 @@ html.dark-theme {
 	margin-top: 16px;
 }
 
-.notes-index .note-list {
+.note-list {
 	display: grid;
-	gap: 16px;
+	border-top: 2px solid var(--ink);
 }
 
-.notes-index .note-card {
-	animation: noteIn 0.9s $ease backwards;
+.note-card {
+	display: grid;
+	gap: 8px;
+	padding: 22px 4px;
+	border-bottom: 1px solid var(--line);
+
+	&:is(:hover, :focus-visible) .note-card-title { color: var(--spot); }
+}
+
+.note-card-meta { font: 11px/1.6 var(--mono); color: var(--muted-2); }
+.note-card-title { font: 700 clamp(25px, 4vw, 34px)/1.12 var(--book); transition: color var(--motion-fast) var(--ease-ui); }
+.note-card-summary { font: 18px/1.45 var(--book); color: var(--muted); }
+.note-card-foot, .note-card-tags, .note-card-read {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+.note-card-foot { justify-content: space-between; }
+.note-card-read {
+	color: var(--spot);
+	font-size: 12px;
+	svg { width: 14px; height: 14px; }
 }
 
 .notes-block {
@@ -1570,7 +1661,7 @@ html.dark-theme {
 }
 
 .upcoming-title {
-	font-family: 'Inter', sans-serif;
+	font-family: var(--face);
 	font-weight: 800;
 	font-size: 18px;
 	letter-spacing: -0.01em;
@@ -1715,4 +1806,72 @@ html.dark-theme {
 		animation-iteration-count: 1 !important;
 		transition-duration: 0.01ms !important;
 	}
+}
+
+html{scroll-padding-top:86px}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.note-header{padding:0 var(--g);height:68px;border-color:var(--ink);font:500 16px var(--caption)}
+.note-brand{font:700 23px var(--caption);letter-spacing:-.06em}
+.note-nav{font:500 15px var(--caption)}
+.note-footer,.note.reader,.note.notes-index{max-width:none;padding-inline:var(--g)}
+.note-footer{font:500 16px var(--caption)}
+.note.reader{padding-top:clamp(22px,2.4vw,48px)}
+.reader .edition,.reader .by{display:flex;align-items:baseline;justify-content:space-between;font:500 clamp(14px,1.1vw,22px) var(--caption)}
+.reader .edition{padding-bottom:12px;border-bottom:4px double var(--ink)}
+.edition i,.next-note i{color:var(--spot);font:italic 1.28em 'Nimbus Roman',serif;margin-left:.45em}
+.story-head{display:grid;grid-template-columns:58% 38%;justify-content:space-between;align-items:center;padding:clamp(40px,4.6vw,112px) 0;border-bottom:1px solid var(--ink)}
+.reader .note-title,.notes-index .note-title{font:650 clamp(56px,6.52vw,176px)/.985 var(--book);letter-spacing:-.066em;margin:0;text-wrap:balance}
+.reader .note-title .highlight{font:italic 400 1.055em/.9 'Nimbus Roman',Georgia,serif;color:var(--spot);letter-spacing:-.055em}
+.introductory{padding-left:2.6vw;border-left:1px solid var(--line)}
+.reader .note-lead{font:400 clamp(21px,1.8vw,40px)/1.31 var(--book);letter-spacing:-.018em;color:var(--ink);padding:0 0 1.3em;border:0}
+.reader .by{gap:1em;justify-content:flex-start;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
+.reader .by :last-child{margin-left:auto}
+.reading-grid{display:grid;grid-template-columns:minmax(0,23%) minmax(0,clamp(712px,52vw,940px));gap:8vw;align-items:start;padding:clamp(40px,4vw,92px) 0 6vw}
+.reader .note-body{padding-top:0;min-width:0}
+.reader .note-body>p,.reader .note-body>ul,.reader .note-body>ol{font:400 clamp(21px,1.57vw,29px)/1.53 var(--book);letter-spacing:-.009em;color:var(--ink)}
+.reader .note-body>p{margin:0 0 1.12em}
+.reader .note-body>p:first-child:first-letter{float:left;font:600 4.15em/.77 var(--book);color:var(--spot);margin:.1em .075em 0 0}
+.reader .note-body>h2{border-top:1px solid var(--ink);padding-top:.6em;margin:1.55em 0 .58em;display:block;font:600 clamp(38px,3.8vw,78px)/1.04 var(--book);letter-spacing:-.05em;text-wrap:balance}
+.reader .note-body>h2 .h-num{display:block;color:var(--spot);font:italic 400 .62em 'Nimbus Roman',serif;margin-bottom:.3em}
+.reader .note-body>p code,.reader .note-body>li code{font:500 .78em var(--mono);letter-spacing:-.035em;padding:.08em .25em;border:0;background:var(--fog)}
+.reader .code{margin:2em 0;border:0;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);background:var(--sheet)}
+.reader .code-file{font:550 14px var(--caption);color:var(--ink);padding:12px 20px}
+.reader .code pre{font-size:clamp(14px,1.04vw,21px);line-height:1.63}
+.guide{position:sticky;top:100px;max-height:calc(100svh - 120px);overflow:auto;font:500 clamp(15px,1.16vw,22px)/1.28 var(--caption)}
+.guide h2,.portable summary{font:italic 400 clamp(26px,2.3vw,48px) 'Nimbus Roman',serif;letter-spacing:-.035em;padding-bottom:12px;border-bottom:1px solid}
+.guide nav a,.portable a{display:flex;gap:1.3vw;padding:.85em 0;border-bottom:1px solid var(--border);transition:color .25s}
+.guide nav a small{font-size:.84em;color:var(--gray);margin-top:.1em}
+.guide a[aria-current],.portable a[aria-current],.guide a:is(:hover,:focus-visible),.portable a:is(:hover,:focus-visible),.next-note:is(:hover,:focus-visible){color:var(--spot)}
+.guide .return{display:inline-block;margin-top:1.6em;font-size:.88em}
+.portable{display:none}
+.next-note{border-top:4px double var(--ink);display:grid;grid-template-columns:26% 1fr auto;align-items:start;gap:2vw;padding:3.3vw 0;font:500 clamp(22px,2.3vw,58px)/1 var(--book);transition:color .3s}
+.next-note strong,.next-note span{font:600 1.55em/1.04 var(--book);letter-spacing:-.05em}
+.next-note i{margin:0}
+.note.notes-index{padding-block:4vw}
+.notes-index .note-title{margin:25px 0}
+.notes-index .note-lead{max-width:48ch;border:0}
+.notes-index .note-card{display:grid;grid-template-columns:15% 38% 1fr;gap:1.5vw;padding-block:2.35vw}
+.notes-index .note-card-title{font-size:clamp(26px,2.6vw,55px);letter-spacing:-.04em}
+.notes-index .note-card-foot{grid-column:2/-1}
+@media(max-width:1090px){
+ .reading-grid{grid-template-columns:24% minmax(0,1fr);gap:5vw}
+ .reader .note-title{font-size:6.5vw}
+}
+@media(max-width:880px){
+ .note-header{height:56px}
+ .reader .edition{font-size:12px;gap:10px;flex-wrap:wrap}
+ .story-head{display:block;padding:32px 0 20px}
+ .reader .note-title{font-size:clamp(39px,10.6vw,72px);line-height:1.01;text-wrap:pretty}
+ .introductory{border:none;padding:22px 0 0}
+ .reader .note-lead{font-size:21px;padding-bottom:20px}
+ .reading-grid{display:block;max-width:712px;margin:auto;padding-top:0}
+ .guide{display:none}
+ .portable{display:block;margin:0 0 30px}
+ .portable summary{font-size:23px;padding:14px 0;cursor:pointer}
+ .portable a{font:500 16px var(--caption)}
+ .reader .note-body>p,.reader .note-body>ol,.reader .note-body>ul{font-size:20px}
+ .reader .note-body>h2{font-size:36px}
+ .next-note{grid-template-columns:1fr auto;gap:18px;padding:28px 0}
+ .next-note i{grid-column:1/-1}
+ .notes-index .note-card{display:flex;flex-direction:column;gap:12px;padding:22px 0}
 }

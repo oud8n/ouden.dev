@@ -1,9 +1,14 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App.tsx'
+import './drum.css'
+import './stage.css'
 
 createRoot(document.getElementById('root')!).render(
 	<StrictMode>
 		<App />
 	</StrictMode>,
 )
+
+requestAnimationFrame(() => requestAnimationFrame(() => import('./drum.js')))
+import './archive.css'

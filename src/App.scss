@@ -1916,7 +1916,7 @@ a.project:hover {
 	}
 
 	i:first-child {
-		background: #ff3b30;
+		background: var(--wine);
 	}
 }
 
@@ -1930,8 +1930,8 @@ a.project:hover {
 	cursor: pointer;
 
 	&:hover {
-		color: #ff3b30;
-		border-color: #ff3b30;
+		color: var(--wine);
+		border-color: var(--wine);
 	}
 }
 
@@ -1961,7 +1961,7 @@ a.project:hover {
 	}
 
 	&.is-err {
-		color: #ff5a4f;
+		color: var(--wine);
 	}
 }
 
@@ -1974,7 +1974,7 @@ a.project:hover {
 
 .terminal-prompt {
 	margin-right: 10px;
-	color: #ff3b30;
+	color: var(--wine);
 	white-space: nowrap;
 }
 
@@ -1989,7 +1989,7 @@ a.project:hover {
 		font: inherit;
 		font-size: 16px;
 		color: #fff;
-		caret-color: #ff3b30;
+		caret-color: var(--wine);
 		background: transparent;
 		border: 0;
 		outline: none;

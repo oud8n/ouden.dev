@@ -71,13 +71,14 @@ export const NOTES = [
 	},
 ]
 
-export const STACK_CHAPTERS = [
+const stackChapters = [
 	{
 		title: 'languages',
 		desc: 'What I write code in.',
 		tools: [
 			{ slug: 'go', name: 'Go' },
 			{ slug: 'typescript', name: 'TypeScript' },
+			{ slug: 'kotlin', name: 'Kotlin' },
 			{ slug: 'javascript', name: 'JavaScript' },
 			{ slug: 'python', name: 'Python' },
 		],
@@ -93,6 +94,11 @@ export const STACK_CHAPTERS = [
 			{ slug: 'tailwindcss', name: 'Tailwind' },
 			{ slug: 'sass', name: 'SCSS' },
 			{ slug: 'vite', name: 'Vite' },
+			{ slug: 'framer-motion', name: 'Framer Motion' },
+			{ slug: 'tanstack-query', name: 'TanStack Query' },
+			{ slug: 'tanstack-virtual', name: 'TanStack Virtual' },
+			{ slug: 'mathjax', name: 'MathJax' },
+			{ slug: 'tikzjax', name: 'TikZJax' },
 		],
 	},
 	{
@@ -106,14 +112,23 @@ export const STACK_CHAPTERS = [
 			{ slug: 'redis', name: 'Redis' },
 			{ slug: 'mysql', name: 'MySQL' },
 			{ slug: 'sqlite', name: 'SQLite' },
+			{ slug: 'payload', name: 'Payload' },
+			{ slug: 'pgx', name: 'pgx' },
+			{ slug: 'goose', name: 'Goose' },
+			{ slug: 'gorilla-mux', name: 'Gorilla Mux' },
+			{ slug: 'deepseek', name: 'DeepSeek API' },
+			{ slug: 'sharp', name: 'Sharp' },
 		],
 	},
 	{
-		title: 'desktop',
-		desc: 'Native apps with a web frontend.',
+		title: 'desktop & mobile',
+		desc: 'Native applications and their interfaces.',
 		tools: [
 			{ slug: 'wails', name: 'Wails' },
 			{ slug: 'tauri', name: 'Tauri' },
+			{ slug: 'android', name: 'Android' },
+			{ slug: 'jetpack-compose', name: 'Jetpack Compose' },
+			{ slug: 'media3', name: 'Media3' },
 		],
 	},
 	{
@@ -126,13 +141,18 @@ export const STACK_CHAPTERS = [
 			{ slug: 'swagger', name: 'Swagger' },
 			{ slug: 'postman', name: 'Postman' },
 			{ slug: 'vitest', name: 'Vitest' },
+			{ slug: 'ffmpeg', name: 'FFmpeg' },
+			{ slug: 'react-compiler', name: 'React Compiler' },
 		],
 	},
-]
+] as const
+
+export type StackTool = (typeof stackChapters)[number]['tools'][number]
+export const STACK_CHAPTERS: readonly { title: string; desc: string; tools: readonly StackTool[] }[] = stackChapters
 
 export const ABOUT_FACTS = [
 	{ key: 'role', value: 'fullstack developer' },
-	{ key: 'timezone', value: 'CET (Netherlands)' },
+	{ key: 'from', value: 'the Netherlands' },
 	{ key: 'languages', value: 'English, Russian' },
 	{ key: 'open to', value: 'remote · full-time / contract' },
 ]
@@ -182,6 +202,7 @@ export type Project = {
 	name: string
 	desc: string
 	tags: string[]
+	stack: readonly StackTool['slug'][]
 	url?: string
 	image?: string
 	asciiLogo?: { text: string; accent: string }
@@ -195,6 +216,7 @@ export const PROJECTS: Project[] = [
 		image: 'projects/physics-ai.webp',
 		desc: 'My EdTech platform for Russia\'s national high-school physics exams (EGE/OGE). An LLM generates fresh problems, and each one is solved again blind with its answer checked on the server before a student sees it. Alongside: the official problem bank, instant answer checks with hints, teacher classes and progress by topic.',
 		tags: ['Go', 'PostgreSQL', 'Next.js', 'TypeScript', 'LLM'],
+		stack: ['go', 'postgresql', 'pgx', 'goose', 'gorilla-mux', 'deepseek', 'nextdotjs', 'react', 'typescript', 'tailwindcss', 'mathjax', 'tikzjax', 'react-compiler'],
 	},
 	{
 		name: 'chronly',
@@ -202,6 +224,7 @@ export const PROJECTS: Project[] = [
 		image: 'projects/chronly.webp',
 		desc: 'A desktop time tracker for Hyprland that I built for myself. It watches the active window in the background and sorts the time into projects on its own. Everything stays local in SQLite.',
 		tags: ['Go', 'Wails', 'React', 'SQLite'],
+		stack: ['go', 'wails', 'react', 'sqlite', 'typescript', 'vite', 'tailwindcss', 'tanstack-query', 'tanstack-virtual', 'framer-motion', 'linux'],
 	},
 	{
 		name: 'this site',
@@ -209,6 +232,21 @@ export const PROJECTS: Project[] = [
 		url: 'https://github.com/oud8n/ouden.dev',
 		desc: 'Built from scratch with no UI libraries, including the marquee, the ASCII banner and the spinning donut. Open source.',
 		tags: ['React', 'TypeScript', 'Vite'],
+		stack: ['react', 'typescript', 'vite', 'sass', 'react-compiler'],
+	},
+	{
+		name: 'Nymph',
+		status: 'Fragrance storefront',
+		desc: 'An online perfume shop with a browsable catalog, scent stories, product variants, search and cart. Payload brings the catalog and its media into one admin.',
+		tags: ['Next.js', 'Payload', 'PostgreSQL', 'Tailwind CSS'],
+		stack: ['nextdotjs', 'payload', 'postgresql', 'tailwindcss', 'react', 'typescript', 'sharp', 'react-compiler'],
+	},
+	{
+		name: 'GoEdit',
+		status: 'Android video editor · in development',
+		desc: 'A video editor for action-camera footage. Trim and preview a clip on Android, make a local editing proxy when the original cannot be decoded, and export an MP4 at 4K or 720p.',
+		tags: ['Kotlin', 'Android', 'Media3', 'FFmpeg'],
+		stack: ['kotlin', 'android', 'jetpack-compose', 'media3', 'ffmpeg'],
 	},
 ]
 

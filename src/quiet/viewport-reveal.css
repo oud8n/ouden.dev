@@ -1,0 +1,14 @@
+@media (prefers-reduced-motion: no-preference) {
+	#notes[data-viewport-reveal] .section-rule > h2,
+	#notes[data-viewport-reveal] .story > strong,
+	#projects[data-viewport-reveal] .file-index-line > span,
+	#contact[data-viewport-reveal] .contact-copy > :is(h2,p) {
+		animation: quiet-viewport-enter calc(var(--motion-medium,240ms) + var(--motion-fast,150ms)) var(--ease-ui,ease-out);
+	}
+	#projects[data-viewport-reveal] .file-index-line > span { --viewport-entry-alpha: .92; }
+}
+
+@keyframes quiet-viewport-enter {
+	from { opacity: var(--viewport-entry-alpha,.78); translate: 0 10px; }
+	to { opacity: 1; translate: none; }
+}

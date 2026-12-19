@@ -1,52 +1,25 @@
-import { NOTES } from '../data/content'
-import { ArrowIcon } from './icons'
+import { NOTES, NOTES_UPCOMING } from '../data/content'
+
+const home = import.meta.env.BASE_URL + 'notes/'
 
 export function Notes() {
-	return (
-		<section id='notes' className='section'>
-			<div>
-				<div className='section-content'>
-					<h2 className='section-title'>
-						Things I've <span className='highlight'>written.</span>
-					</h2>
-					<p className='section-description'>
-						Notes on problems I ran into at work and in my own projects.
-					</p>
-
-					<div className='note-list'>
-						{NOTES.map(note => (
-							<a
-								key={note.slug}
-								href={`${import.meta.env.BASE_URL}notes/${note.slug}/`}
-								className='note-card'
-							>
-								<span className='note-card-meta'>
-									{note.date} · {note.readTime}
-								</span>
-								<span className='note-card-title'>{note.title}</span>
-								<span className='note-card-summary'>{note.summary}</span>
-								<span className='note-card-foot'>
-									<span className='note-card-tags'>
-										{note.tags.map(tag => (
-											<span key={tag} className='chip'>
-												{tag}
-											</span>
-										))}
-									</span>
-									<span className='note-card-read'>
-										read <ArrowIcon />
-									</span>
-								</span>
-							</a>
-						))}
-					</div>
-
-					<a href={`${import.meta.env.BASE_URL}notes/`} className='project-all'>
-						<span>all notes and what’s coming</span>
-						<ArrowIcon />
-					</a>
-				</div>
-			</div>
-		</section>
-	)
+	return <section id="notes" className="contents outer-section" aria-labelledby="notes-title" tabIndex={-1}>
+		<div className="zoom-content"><div className="section-rule"><h2 id="notes-title">Notes</h2></div>
+		<div className="shelf">{NOTES.map(note => {
+			const title = 'quiet-note-' + note.slug
+			return <a key={note.slug} className="story" href={home + note.slug + '/'} aria-labelledby={title}>
+				<small className="story-meta">
+					<span className="story-topic">{note.tags[0]}</span>
+					<span className="story-edition">{note.date}<span aria-hidden="true"> · </span>{note.readTime}</span>
+				</small>
+				<strong id={title}>{note.title}</strong>
+				<svg className="story-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.25" aria-hidden="true">
+					<path d="M3 12h16m-6-6 6 6-6 6"/>
+				</svg>
+			</a>
+		})}</div>
+		<details><summary>On the desk <small>{String(NOTES_UPCOMING.length).padStart(2, '0')}</small></summary>
+			<div className="desk-items">{NOTES_UPCOMING.map(n => <article key={n.title}><small className="rubric">{n.status}</small><b>{n.title}</b><p>{n.pitch}</p></article>)}</div>
+		</details><a className="more" href={home}>All notes ↗</a>
+	</div></section>
 }

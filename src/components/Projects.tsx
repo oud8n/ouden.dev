@@ -1,114 +1,201 @@
-import { GITHUB_REPOS_URL, PROJECTS, type Project } from '../data/content'
-import { AsciiLogo } from './AsciiLogo'
-import { ArrowIcon } from './icons'
+import {trainFrames,trainPoster} from '../assets/quiet'
+import './folio.css'
+import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent } from 'react'
+import { GITHUB_REPOS_URL, NOTES, PROJECTS, type Project } from '../data/content'
+import '../quiet/projects.css'
 
-function ProjectBody({ project, index }: { project: Project; index: number }) {
-	return (
-		<>
-			<div className='project-info'>
-				<div className='project-head'>
-					<span className='project-num'>
-						{String(index + 1).padStart(2, '0')}
-					</span>
-					{project.asciiLogo && project.url ? (
-						<a
-							href={project.url}
-							target='_blank'
-							rel='noopener noreferrer'
-							className='project-title-link'
-						>
-							<h3 className='project-name'>{project.name}</h3>
-							<span className='project-arrow'>
-								<ArrowIcon />
-							</span>
-						</a>
-					) : (
-						<h3 className='project-name'>{project.name}</h3>
-					)}
-					{project.status && (
-						<span className='project-status'>{project.status}</span>
-					)}
-					{project.url && !project.asciiLogo && (
-						<span className='project-arrow'>
-							<ArrowIcon />
-						</span>
-					)}
-				</div>
-				<p className='project-desc'>{project.desc}</p>
-				<div className='project-tags'>
-					{project.tags.map(tag => (
-						<span key={tag} className='chip'>
-							{tag}
-						</span>
-					))}
-				</div>
-			</div>
+const root = import.meta.env.BASE_URL
+const ids = PROJECTS.map(({ name }) => name.toLowerCase().replace(/[^a-z0-9]+/g, '-'))
+const last = PROJECTS.length - 1
 
-			{project.asciiLogo && (
-				<div className='project-shot project-shot-ascii'>
-					<AsciiLogo
-						text={project.asciiLogo.text}
-						accent={project.asciiLogo.accent}
-					/>
-				</div>
-			)}
-
-			{project.image && (
-				<div className='project-shot'>
-					<img
-						src={`${import.meta.env.BASE_URL}${project.image}`}
-						alt={`${project.name} screenshot`}
-						loading='lazy'
-					/>
-				</div>
-			)}
-		</>
-	)
+function label(project: Project) {
+	return project.name === 'this site' ? 'ouden.dev' : project.name
 }
 
-export function Projects() {
-	return (
-		<section id='projects' className='section'>
-			<div>
-				<div className='section-content'>
-					<h2 className='section-title'>
-						Things I've <span className='highlight'>built.</span>
-					</h2>
-					<p className='section-description'>
-						My own products and this site.
-					</p>
+function fragmentIndex(fragment: string) {
+	let value: string
+	try { value = decodeURIComponent(fragment.slice(1)).toLowerCase() } catch { return -1 }
+	if (value === 'project-sheet') return 0
+	if (/^file-tab-\d+$/.test(value)) {
+		const tab = Number(value.slice(9))
+		return tab <= last ? tab : -1
+	}
+	const id = value.replace(/^projects?[/-]/, '').replace(/[.\s]+/g, '-')
+	return ids.indexOf(id === 'ouden-dev' ? 'this-site' : id)
+}
 
-					<div className='project-list'>
-						{PROJECTS.map((project, i) =>
-							project.url && !project.asciiLogo ? (
-								<a
-									key={project.name}
-									href={project.url}
-									target='_blank'
-									rel='noopener noreferrer'
-									className='project'
-								>
-									<ProjectBody project={project} index={i} />
-								</a>
-							) : (
-								<div key={project.name} className='project'>
-									<ProjectBody project={project} index={i} />
-								</div>
-							),
-						)}
-					</div>
+function ProjectPrint({project}:{project:Project}){
+ const modal=useRef<HTMLDialogElement>(null)
+ const [frame,setFrame]=useState(7)
+ const img=project.name==='Nymph'?'projects/nymphe.png':project.image
+ if(img)return <>
+ <button className="inspect" type="button" aria-label={'Enlarge '+label(project)} onClick={()=>modal.current?.showModal()}>
+ <img src={root+img} alt={label(project)+' interface'} decoding="async" loading="lazy"/><span>Enlarge ＋</span>
+ </button>
+ <dialog ref={modal} className="large-print" aria-label={label(project)} onClick={()=>modal.current?.close()} onKeyDown={e=>e.stopPropagation()}>
+ <button onClick={()=>modal.current?.close()}>Close ×</button>
+ <img src={root+img} alt={label(project)+' interface'} loading="lazy"/></dialog></>
+ if(project.name==='this site')return <a className="proof" aria-label="Return to the cover" href="#top"><img src={trainPoster} alt=""/><b>OUDEN</b></a>
+ return <div className="cutfilm"><div className="monitor"><img src={trainFrames[frame]} alt=""/><output>{String(frame+1).padStart(2,'0')}</output></div><div className="scrubber"><div className="clips">{trainFrames.map(url=><img key={url} src={url} alt=""/>)}</div><div className="wave">{Array.from({length:112},(_,i)=><i key={i} style={{height:12+Math.abs(Math.cos(i*.32)*Math.sin(i*.72))*88+'%'}}/>)}</div><input type="range" min="0" max={trainFrames.length-1} aria-label="Film frame" value={frame} onChange={e=>setFrame(Number(e.target.value))}/></div></div>
+}
+function ProjectLinks({ project }: { project: Project }) {
+	if (project.name === 'Nymph') {
+		return <div className="file-links"><a href="https://nymphe.vercel.app/">Visit Nymphe <span aria-hidden="true">↗</span></a></div>
+	}
+	if (project.name === 'GoEdit') {
+		return <div className="file-links"><a href="https://github.com/oud8n/goedit">View on GitHub <span aria-hidden="true">↗</span></a></div>
+	}
+	if (project.url) {
+		return <div className="file-links"><a href={project.url}>View on GitHub ↗</a></div>
+	}
+	if (project.name !== 'physics.ai') return null
+	return <div className="file-links">
+		{NOTES.slice(0, 2).map(note => <a key={note.slug} href={root + 'notes/' + note.slug + '/'} title={note.title} aria-label={note.title}>
+			{note.slug === 'credits' ? 'Credits note' : 'LLM physics note'} ↗
+		</a>)}
+	</div>
+}
 
-					<a
-						href={GITHUB_REPOS_URL}
-						target='_blank'
-						rel='noopener noreferrer'
-						className='project-all'
-					>
-						<span>more on GitHub</span>
-						<ArrowIcon />
-					</a>
-				</div>
-			</div>
-		</section>
-	)
+function ProjectSheet({project,position,showing,onClose,leaving=false}:{leaving?:boolean;project:Project;position:number;showing:boolean;onClose:()=>void}){
+ return <article className="folio-page" data-i={position} hidden={!showing&&!leaving} inert={!showing} data-leaving={leaving||undefined} id={'file-sheet-'+ids[position]} role="tabpanel" aria-labelledby={'file-tab-'+position}>
+ <div className="folio-label"><span><i>0{position+1}</i>{project.status ?? (position===1?'Time tracking for Hyprland':'Open source portfolio')}</span><button aria-label={'Close '+label(project)} onClick={onClose}>Close ×</button></div>
+ <div className="spread">
+ <figure>{(showing||leaving) && <ProjectPrint project={project}/>}</figure>
+ <div className="folio-text"><h3>{label(project)}</h3><p>{project.desc}</p>
+ <div className="materials">{project.tags.map(tag=><span key={tag}>{tag}</span>)}</div><ProjectLinks project={project}/></div>
+ </div></article>
+}
+export function Projects({ index, onProject }: { index: number; onProject: (index: number) => void }) {
+	const [previous,setPrevious]=useState(-1)
+
+	const [open, setOpen] = useState(() => fragmentIndex(location.hash) >= 0)
+	const section = useRef<HTMLElement>(null)
+	const tabs = useRef<HTMLDivElement>(null)
+	const selected = index >= 0 && index <= last ? index : 0
+
+	useEffect(()=>{
+    if(previous<0)return
+    const timer=window.setTimeout(()=>setPrevious(-1),960)
+    return ()=>window.clearTimeout(timer)
+ },[previous,selected])
+
+ function focusTab(position: number) {
+		tabs.current?.querySelectorAll<HTMLButtonElement>('[role="tab"]')[position]?.focus({ preventScroll: true })
+	}
+
+	useEffect(() => {
+		let frame = 0
+
+		function openFromLink(position: number, animate: boolean, keyboard = false) {
+			onProject(position)
+			setOpen(true)
+			cancelAnimationFrame(frame)
+			frame = requestAnimationFrame(() => {
+				if (keyboard) focusTab(position)
+				const target = section.current
+				if (!target) return
+				if (animate) return
+				else target.scrollTop=0
+			})
+		}
+
+		function restoreLink() {
+			const position = fragmentIndex(location.hash)
+			if (position >= 0) openFromLink(position, false)
+			else if (location.hash === '#projects' || !location.hash) setOpen(false)
+		}
+
+		function followLink(event: MouseEvent) {
+			if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || !(event.target instanceof Element)) return
+			const link = event.target.closest<HTMLAnchorElement>('a[href]')
+			if (!link || (link.target && link.target.toLowerCase() !== '_self') || link.hasAttribute('download')) return
+			if (link.origin !== location.origin || link.pathname !== location.pathname || link.search !== location.search) return
+			const position = fragmentIndex(link.hash)
+			if (position < 0) return
+			event.preventDefault()
+			if (link.hash !== location.hash) history.pushState(history.state, '', link.hash)
+			openFromLink(position, true, event.detail === 0 || (event instanceof PointerEvent && event.pointerType === ''))
+		}
+
+		window.addEventListener('hashchange', restoreLink)
+		document.addEventListener('click', followLink)
+		frame = requestAnimationFrame(restoreLink)
+		return () => {
+			window.removeEventListener('hashchange', restoreLink)
+			document.removeEventListener('click', followLink)
+			cancelAnimationFrame(frame)
+		}
+	}, [onProject])
+
+	function choose(position: number) {
+  if(open&&position===selected){close();return}
+
+  setPrevious(open&&!matchMedia('(prefers-reduced-motion: reduce)').matches?selected:-1)
+		setOpen(true)
+        section.current?.scrollTo({top:0,behavior:"instant"})
+		onProject(position)
+		const hash = '#project-' + ids[position]
+		if (location.hash !== hash) history.replaceState(history.state, '', hash)
+	}
+
+	function close() {
+  setPrevious(selected)
+		setOpen(false)
+		if (fragmentIndex(location.hash) >= 0) history.replaceState(history.state, '', '#projects')
+		focusTab(selected)
+	}
+
+	function navigateTabs(event: KeyboardEvent<HTMLButtonElement>, position: number) {
+		const key = event.key
+		const next = key === 'ArrowRight' ? (position + 1) % PROJECTS.length
+			: key === 'ArrowLeft' ? (position + last) % PROJECTS.length
+			: key === 'Home' ? 0
+			: key === 'End' ? last
+			: -1
+		if (next < 0) return
+		event.preventDefault()
+		choose(next)
+		focusTab(next)
+	}
+
+	function escape(event: KeyboardEvent<HTMLDivElement>) {
+		if (!open || event.key !== 'Escape') return
+		event.preventDefault()
+		close()
+	}
+
+	return <section id="projects" className="project-index outer-section" aria-labelledby="archive-title" ref={section}>
+		<h2 id="archive-title" className="file-visually-hidden">Projects</h2>
+		<div className="file-anchor-bank" aria-hidden="true">
+			{ids.map(id => <span key={id} id={'project-' + id} />)}
+		</div>
+		<div className="file-index">
+
+       <div className="file-scene folio archive" data-open={open} onKeyDown={escape}>
+        <div className="files" ref={tabs} role="tablist" aria-label="Projects">
+         {PROJECTS.map((project,i)=>{
+          const current=open&&selected===i
+          const leaving=previous===i&&!current
+          return <div key={project.name} className="dossier" data-i={i} data-raised={current||undefined} data-return={leaving||undefined} style={{'--i':i} as CSSProperties}>
+            <button type="button" className="leaf" id={'file-tab-'+i} role="tab" aria-selected={current} tabIndex={i===selected?0:-1} aria-controls={'file-sheet-'+ids[i]} onClick={()=>choose(i)} onKeyDown={e=>navigateTabs(e,i)}>
+             <svg viewBox="0 0 240 52" preserveAspectRatio="none" aria-hidden="true"><path d="M0 52C19 52 9 0 32 0H208C231 0 221 52 240 52Z"/></svg>
+             <span>{label(project)}</span>
+            </button>
+            <div className="stock"><ProjectSheet project={project} position={i} showing={current} leaving={leaving} onClose={close}/></div>
+          </div>
+         })}
+        </div>
+        <div className="pocket">
+         <button type="button" className="cover-open" hidden={open} onClick={()=>{choose(selected);focusTab(selected)}} aria-label="Open projects">
+           <span className="file-imprint"><span aria-hidden="true">✳</span><span>Ouden<br/>Selected work</span></span>
+           <span className="foil-main"><span>Projects</span><small>01 — 05</small></span>
+         </button>
+         <div className="file-switch" hidden={!open}>
+          {PROJECTS.map((project,i)=><button type="button" key={project.name} aria-pressed={i===selected} onClick={()=>choose(i)}>{label(project)}</button>)}
+         </div>
+        </div>
+       </div>
+            <a className="file-more" href={GITHUB_REPOS_URL}>More on GitHub <span aria-hidden="true">↗</span></a>
+		</div>
+	</section>
 }

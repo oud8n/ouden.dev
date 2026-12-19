@@ -17,11 +17,16 @@ export function Terminal({ open, onClose, onToggleTheme }: TerminalProps) {
 	const [value, setValue] = useState('')
 	const [history, setHistory] = useState<string[]>([])
 	const [cursor, setCursor] = useState(-1)
+	const dialogRef = useRef<HTMLDialogElement>(null)
 	const inputRef = useRef<HTMLInputElement>(null)
 	const scrollRef = useRef<HTMLDivElement>(null)
 
 	useEffect(() => {
-		if (open) inputRef.current?.focus()
+		const el = dialogRef.current
+		if (!el || !open) return
+		el.showModal()
+		inputRef.current?.focus()
+		return () => el.close()
 	}, [open])
 
 	useEffect(() => {
@@ -31,7 +36,7 @@ export function Terminal({ open, onClose, onToggleTheme }: TerminalProps) {
 	const submit = () => {
 		let cleared = false
 		const output = run(value, {
-			open: url => window.open(url, url.startsWith('mailto:') ? '_self' : '_blank'),
+			open: url => window.open(url, url.startsWith('mailto:') ? '_self' : '_blank', 'noopener'),
 			toggleTheme: onToggleTheme,
 			clear: () => {
 				cleared = true
@@ -62,23 +67,16 @@ export function Terminal({ open, onClose, onToggleTheme }: TerminalProps) {
 			Enter: submit,
 			ArrowUp: () => recall(cursor + 1),
 			ArrowDown: () => recall(cursor - 1),
-			Tab: complete,
-			Escape: onClose,
+			...(e.key === 'Tab' && !e.shiftKey && value.trim() && COMMANDS.some(c => c.startsWith(value.trim()) && !value.endsWith(' ')) ? { Tab: complete } : {}),
 		}
-		const action = actions[e.key]
+		const action = Object.hasOwn(actions, e.key) ? actions[e.key] : undefined
 		if (!action) return
 		e.preventDefault()
 		action()
 	}
 
 	return (
-		<div
-			className={`terminal${open ? ' is-open' : ''}`}
-			role='dialog'
-			aria-label='Terminal'
-			aria-hidden={!open}
-			onClick={() => inputRef.current?.focus()}
-		>
+		<dialog className='terminal' ref={dialogRef} aria-label='Terminal' onCancel={onClose}>
 			<div className='terminal-bar'>
 				<span className='terminal-dots'>
 					<i />
@@ -112,6 +110,6 @@ export function Terminal({ open, onClose, onToggleTheme }: TerminalProps) {
 					/>
 				</label>
 			</div>
-		</div>
+		</dialog>
 	)
 }

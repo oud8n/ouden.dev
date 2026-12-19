@@ -1,80 +1,17 @@
+import type { RefObject } from 'react'
+import { footerGrain } from '../assets/quiet'
+import { Footer } from './Footer'
 import { CONTACTS } from '../data/content'
-import { ArrowIcon } from './icons'
 
-type ContactProps = {
-	onScrollTo: (id: string) => void
-}
+const texture = 'WE KEEP THE RECORD. WHO KEEPS THE MOMENT?　'.repeat(4)
 
-export function Contact({ onScrollTo }: ContactProps) {
-	return (
-		<section id='contact' className='section contact-section'>
-			<div>
-				<div className='section-content'>
-					<h2 className='section-title contact-title'>Get in touch.</h2>
-					<p className='section-description'>
-						Open to remote work. Email is best for job offers, Telegram for a quick chat.
-					</p>
-
-					<div className='contact-table'>
-						<div className='contact-row contact-row-head'>
-							<span className='contact-row-index'>#</span>
-							<span className='contact-row-channel-label'>channel</span>
-							<span className='contact-row-handle-label'>handle</span>
-						</div>
-
-						{CONTACTS.map((contact, i) => (
-							<a
-								key={contact.id}
-								href={contact.url}
-								target={
-									contact.url.startsWith('mailto:') ? undefined : '_blank'
-								}
-								rel={
-									contact.url.startsWith('mailto:')
-										? undefined
-										: 'noopener noreferrer'
-								}
-								className='contact-row'
-							>
-								<span className='contact-row-index'>
-									{String(i + 1).padStart(2, '0')}
-								</span>
-								<div className='contact-row-channel'>
-									<span className='contact-row-icon'>
-										<contact.Icon />
-									</span>
-									<div className='contact-row-text'>
-										<span className='contact-row-name'>
-											{contact.name.toLowerCase()}
-										</span>
-										<span className='contact-row-sub'>{contact.sub}</span>
-									</div>
-								</div>
-								<span className='contact-row-handle'>{contact.handle}</span>
-								<span className='contact-row-arrow'>
-									<ArrowIcon />
-								</span>
-							</a>
-						))}
-					</div>
-
-					<div
-						className='contact-closing'
-					>
-						<a
-							href='#hero-top'
-							onClick={e => {
-								e.preventDefault()
-								onScrollTo('hero-top')
-							}}
-							className='contact-back-top magnetic'
-						>
-							back to top
-							<span className='contact-back-top-arrow'>↑</span>
-						</a>
-					</div>
-				</div>
-			</div>
-		</section>
-	)
+export function Contact({ end, onTerminal }: { end: RefObject<HTMLElement | null>; onTerminal: () => void }) {
+	return <footer id="contact" className="contact" ref={end} aria-labelledby="contact-title" tabIndex={-1}>
+		<div className="printfield" aria-hidden="true"><div className="printblock"><div className="type-texture">{Array.from({ length: 42 }, (_, i) => <span key={i}>{texture}</span>)}</div><div className="grain" style={{ backgroundImage: 'url(' + footerGrain + ')' }}/></div></div>
+		<div className="zoom-content"><div className="contact-copy"><h2 id="contact-title">Get in touch<span>.</span></h2>
+			<p>Open to remote work. Email is best for job offers, Telegram for a quick chat.</p>
+		</div>
+		<div className="contact-links">{CONTACTS.map(c => <a key={c.id} href={c.url}><small>{c.name} ↗</small>{c.handle}</a>)}</div>
+		<Footer onTerminal={onTerminal}/>
+	</div></footer>
 }

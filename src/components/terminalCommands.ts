@@ -20,7 +20,7 @@ const EMAIL = CONTACTS.find(c => c.id === 'email')?.url ?? ''
 
 const FILES: Record<string, string[]> = {
 	'about.txt': [
-		'Fullstack developer in the Netherlands, working remotely.',
+		'Fullstack developer from the Netherlands, working remotely.',
 		'TypeScript and Go. Client products at Taskforce, my own on the side.',
 		'Mostly reliability and reuse: safe retries, race fixes, shared building blocks.',
 	],
@@ -101,7 +101,7 @@ function notes(effects: Effects, args: string[]): Line[] {
 function cat(args: string[]): Line[] {
 	const name = args[0]
 	if (!name) return [{ kind: 'err', text: 'usage: cat <file>' }]
-	const file = FILES[name]
+	const file = Object.hasOwn(FILES, name) ? FILES[name] : undefined
 	if (!file) return [{ kind: 'err', text: `cat: ${name}: no such file` }]
 	return out(...file)
 }
@@ -156,10 +156,10 @@ export function run(input: string, effects: Effects): Line[] {
 		},
 		sudo: () => sudo(effects, args),
 		echo: () => out(args.join(' ')),
-		date: () => out(new Date().toString()),
+		date: () => out(new Date().toISOString().slice(0, 10)),
 		rm: () => [{ kind: 'err', text: 'rm: permission denied. this site stays.' }],
 	}
-	const handler = handlers[cmd]
+	const handler = Object.hasOwn(handlers, cmd) ? handlers[cmd] : undefined
 	if (!handler) return [{ kind: 'err', text: `command not found: ${cmd}. try help` }]
 	return handler()
 }

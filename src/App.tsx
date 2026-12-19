@@ -1,107 +1,42 @@
-import { useEffect, useRef, useState } from 'react'
-import './App.scss'
-import { About } from './components/About'
-import { Contact } from './components/Contact'
-import { Experience } from './components/Experience'
-import { Footer } from './components/Footer'
+import { lazy, Suspense, useCallback, useRef, useEffect, useLayoutEffect, useState } from 'react'
+import { quietLicenses } from './assets/quiet'
 import { Header } from './components/Header'
 import { Hero } from './components/Hero'
+import { ProfileRail } from './quiet/ProfileRail'
 import { Notes } from './components/Notes'
 import { Projects } from './components/Projects'
-import { Stack } from './components/Stack'
-import { Terminal } from './components/Terminal'
-import {
-	useAsciiBackground,
-	useMagnetic,
-	useMusicPlayer,
-	useRevealAll,
-} from './hooks'
+import { Contact } from './components/Contact'
+import { useSiteTheme } from './quiet/theme'
+import { mountStage } from './stage'
+import './quiet/theme.css'
+import './quiet/home.css'
+
+const Terminal = lazy(() => import('./components/Terminal').then(m => ({ default: m.Terminal })))
 
 export default function App() {
-	const [isDark, setIsDark] = useState(() => {
-		const saved = localStorage.getItem('theme')
-		if (saved) return saved === 'dark'
-		return true
-	})
-
-	const [isMenuOpen, setIsMenuOpen] = useState(false)
-	const [isTerminalOpen, setIsTerminalOpen] = useState(false)
-
+	useLayoutEffect(mountStage, [])
+	const { dark, toggleTheme } = useSiteTheme()
+	const [terminal, setTerminal] = useState<'idle' | 'open' | 'closed'>('idle')
+	const [project, setProject] = useState(0)
+	const cover = useRef<HTMLElement>(null)
+	const end = useRef<HTMLElement>(null)
+	const closeTerminal = useCallback(() => setTerminal('closed'), [])
 	useEffect(() => {
-		const onKey = (e: KeyboardEvent) => {
-			const target = e.target
-			if (
-				target instanceof HTMLElement &&
-				target.closest('input, textarea, [contenteditable]')
-			)
-				return
-			if (e.key !== '~' && e.key !== '`') return
-			e.preventDefault()
-			setIsTerminalOpen(prev => !prev)
+		function key(e: KeyboardEvent) {
+			if ((e.key !== '~' && e.key !== '`') || e.ctrlKey || e.metaKey || e.altKey || e.repeat || !(e.target instanceof Element) || e.target.closest('input,textarea,[contenteditable="true"]') || document.querySelector('dialog[open]')) return
+			e.preventDefault(); setTerminal('open')
 		}
-		window.addEventListener('keydown', onKey)
-		return () => window.removeEventListener('keydown', onKey)
+		window.addEventListener('keydown', key)
+		return () => window.removeEventListener('keydown', key)
 	}, [])
-
-	const music = useMusicPlayer()
-	const asciiCanvasRef = useRef<HTMLCanvasElement>(null)
-
-	useEffect(() => {
-		document.documentElement.classList.toggle('dark-theme', isDark)
-		localStorage.setItem('theme', isDark ? 'dark' : 'light')
-	}, [isDark])
-
-	useEffect(() => {
-		document.body.style.overflow = isMenuOpen ? 'hidden' : ''
-		return () => {
-			document.body.style.overflow = ''
-		}
-	}, [isMenuOpen])
-
-	useRevealAll()
-	useMagnetic()
-	useAsciiBackground(asciiCanvasRef, isDark)
-
-	const handleScroll = (id: string) => {
-		document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' })
-	}
-
-	const handleNavClick = (e: React.MouseEvent<HTMLElement>, id: string) => {
-		e.preventDefault()
-		setIsMenuOpen(false)
-		handleScroll(id)
-	}
-
-	return (
-		<>
-			<Header
-				isDark={isDark}
-				onToggleTheme={() => setIsDark(!isDark)}
-				isMenuOpen={isMenuOpen}
-				onToggleMenu={() => setIsMenuOpen(prev => !prev)}
-				onNavClick={handleNavClick}
-			/>
-
-			<main className={isMenuOpen ? 'is-blurred' : ''}>
-				<Hero
-					asciiCanvasRef={asciiCanvasRef}
-					music={music}
-					onScrollTo={handleScroll}
-				/>
-				<About />
-				<Stack />
-				<Experience />
-				<Projects />
-				<Notes />
-				<Contact onScrollTo={handleScroll} />
-			</main>
-
-			<Footer onOpenTerminal={() => setIsTerminalOpen(true)} />
-			<Terminal
-				open={isTerminalOpen}
-				onClose={() => setIsTerminalOpen(false)}
-				onToggleTheme={() => setIsDark(prev => !prev)}
-			/>
-		</>
-	)
+	return <div className="quiet-site" id="top">
+		<link rel="license" href={quietLicenses}/>
+		<a className="skip-link" href="#about">Skip to content</a>
+		<Header cover={cover} dark={dark} onTheme={toggleTheme} onTerminal={() => setTerminal('open')}/>
+		<main><Hero cover={cover}/><div id="chapters">
+			<ProfileRail onProject={setProject}/><Notes/><Projects index={project} onProject={setProject}/>
+		</div></main>
+		<Contact end={end} onTerminal={() => setTerminal('open')}/>
+		{terminal !== 'idle' && <Suspense fallback={null}><Terminal open={terminal === 'open'} onClose={closeTerminal} onToggleTheme={toggleTheme}/></Suspense>}
+	</div>
 }

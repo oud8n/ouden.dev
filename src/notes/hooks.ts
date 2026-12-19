@@ -44,7 +44,7 @@ export function useInView<T extends HTMLElement>(onEnter: () => void) {
 
 	useEffect(() => {
 		const el = ref.current
-		if (!el) return
+		if (!el || matchMedia('(prefers-reduced-motion: reduce)').matches) return
 		const observer = new IntersectionObserver(
 			([entry]) => {
 				if (entry.isIntersecting) {

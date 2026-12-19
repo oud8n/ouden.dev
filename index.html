@@ -2,17 +2,17 @@
 <html lang="en">
 	<head>
 		<meta charset="UTF-8" />
-		<link rel="icon" type="image/jpeg" href="/w.jpg" />
+		<link rel="icon" type="image/webp" href="/favicon.webp" sizes="64x64" />
 		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
 		<title>ouden | fullstack developer</title>
 		<meta
 			name="description"
-			content="Ouden — fullstack developer. Go, TypeScript, React. Remote, based in the Netherlands." />
+			content="Ouden — fullstack developer from the Netherlands. Go, TypeScript and React." />
 		<meta property="og:type" content="website" />
 		<meta property="og:title" content="ouden | fullstack developer" />
 		<meta
 			property="og:description"
-			content="Ouden — fullstack developer. Go, TypeScript, React. Remote, based in the Netherlands." />
+			content="Ouden — fullstack developer from the Netherlands. Go, TypeScript and React." />
 		<meta property="og:url" content="https://oud8n.github.io/ouden.dev/" />
 		<meta property="og:image" content="https://oud8n.github.io/ouden.dev/og.png" />
 		<meta property="og:image:width" content="1200" />
@@ -23,7 +23,13 @@
 		<meta name="twitter:title" content="ouden | fullstack developer" />
 		<meta
 			name="twitter:description"
-			content="Ouden — fullstack developer. Go, TypeScript, React. Remote, based in the Netherlands." />
+			content="Ouden — fullstack developer from the Netherlands. Go, TypeScript and React." />
+		<script>
+			try {
+				if (localStorage.getItem('theme') === 'dark')
+					document.documentElement.classList.add('dark-theme')
+			} catch {}
+		</script>
 	</head>
 	<body>
 		<div id="root"></div>

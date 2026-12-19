@@ -1,0 +1,137 @@
+.masthead > .mobile-menu { display: none; }
+
+@media (max-width: 880px) {
+	html:root {
+		--mast-base: 84px;
+		--mast-side: max(24px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+	}
+	html:has(.masthead[data-menu-open]) { overflow: hidden; }
+	.masthead > #site-nav, .masthead > .toolbar > .desktop-terminal { display: none; }
+	.masthead > .toolbar { gap: 10px; }
+	.masthead > .toolbar > :is(.theme-control, .menu-toggle) {
+		position: relative;
+		display: grid;
+		place-items: center;
+		inline-size: 38px;
+		block-size: 38px;
+		min-inline-size: 38px;
+		min-block-size: 38px;
+		border: 1px solid color-mix(in srgb, currentColor 32%, transparent);
+		border-radius: 0;
+	}
+	.masthead > .toolbar > :is(.theme-control, .menu-toggle)::after {
+		content: '';
+		position: absolute;
+		inset: -4px;
+	}
+	.masthead > .toolbar > .menu-toggle[aria-expanded=true] {
+		background: var(--spot);
+		border-color: var(--spot);
+		color: var(--p);
+	}
+	.burger-lines {
+		display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		inline-size: 24px;
+		block-size: 15px;
+		pointer-events: none;
+	}
+	.burger-lines > span {
+		block-size: 1px;
+		background: currentColor;
+		transition: opacity var(--motion-fast) var(--ease-ui), transform var(--motion-medium) var(--ease-ui);
+	}
+	.menu-toggle[aria-expanded=true] .burger-lines > span:first-child { transform: translateY(7px) rotate(45deg); }
+	.menu-toggle[aria-expanded=true] .burger-lines > span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+	.menu-toggle[aria-expanded=true] .burger-lines > span:last-child { transform: translateY(-7px) rotate(-45deg); }
+	.masthead[data-menu-open][data-over-cover], .masthead[data-menu-open] {
+		color: var(--ink);
+		background-color: var(--p);
+	}
+	.masthead[data-menu-open][data-over-cover]::before { background-color: var(--p); }
+	.masthead[data-menu-open][data-over-cover]::after { opacity: 0; }
+	.masthead[data-menu-open] > .toolbar { --head-accent: var(--spot); }
+	.masthead > .mobile-menu {
+		--head-accent: var(--spot);
+		--mobile-rule: color-mix(in srgb, var(--ink) 24%, transparent);
+		position: absolute;
+		inset: 100% 0 auto;
+		display: flex;
+		flex-direction: column;
+		align-items: stretch;
+		gap: 0;
+		min-width: 0;
+		height: calc(100vh - var(--mast-height));
+		height: calc(100dvh - var(--mast-height));
+		max-height: none;
+		overflow: hidden auto;
+		overscroll-behavior: contain;
+		padding: 24px max(28px, env(safe-area-inset-right, 0px)) max(40px, env(safe-area-inset-bottom, 0px)) max(28px, env(safe-area-inset-left, 0px));
+		border: 0;
+		background: var(--p);
+		color: var(--ink);
+		opacity: 0;
+		visibility: hidden;
+		pointer-events: none;
+		transform: translateY(-8px);
+		transition: opacity var(--motion-medium) var(--ease-ui), transform var(--motion-medium) var(--ease-ui), visibility 0s linear var(--motion-medium);
+	}
+	.masthead > .mobile-menu[data-open] {
+		opacity: 1;
+		visibility: visible;
+		pointer-events: auto;
+		transform: none;
+		transition-delay: 0s;
+	}
+	.mobile-menu-links {
+		flex: none;
+		border-block-start: 1px solid var(--mobile-rule);
+	}
+	.masthead .mobile-menu-link {
+		display: flex;
+		align-items: center;
+		padding: 24px 0;
+		border-block-end: 1px solid var(--mobile-rule);
+	}
+	.mobile-menu-link:focus-visible { outline-offset: -2px; }
+	.mobile-menu-num {
+		margin-inline-end: 24px;
+		color: var(--spot);
+		font: 12px/1 var(--mono);
+	}
+	.mobile-menu-label {
+		font: 700 clamp(1.7rem, 7vw, 2.4rem)/clamp(2rem, 8vw, 2.75rem) var(--caption);
+		letter-spacing: -.02em;
+		text-transform: lowercase;
+	}
+	.mobile-menu-arrow {
+		margin-inline-start: auto;
+		padding-inline-start: 8px;
+		color: var(--gray);
+		font: 20px/1 var(--mono);
+	}
+	.mobile-menu-link:is(:hover,:focus-visible) .mobile-menu-arrow { color: var(--spot); }
+	.mobile-menu-footer {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		margin-block-start: auto;
+		padding-block-start: 24px;
+		border-block-start: 1px solid var(--mobile-rule);
+		color: var(--gray);
+		font: 11px/1.3 var(--mono);
+	}
+	.mobile-menu-terminal {
+		position: relative;
+		flex: none;
+		min-block-size: 32px;
+		margin-block: -9px;
+		text-align: end;
+	}
+	.mobile-menu-terminal::after { content: ''; position: absolute; inset: -6px 0; }
+}
+@media (min-width: 640px) and (max-width: 880px) {
+	html:root { --mast-side: max(48px, env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)); }
+}

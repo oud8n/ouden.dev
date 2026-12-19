@@ -7,7 +7,7 @@ export function NotesIndex() {
 
 	return (
 		<NoteShell>
-			<main className='note notes-index'>
+			<main id='main-content' className='note notes-index' tabIndex={-1}>
 				<div className='note-meta'>
 					<span>{NOTES.length} published</span>
 					<span>·</span>
@@ -26,12 +26,11 @@ export function NotesIndex() {
 						<span className='h-num'>01</span>published
 					</h2>
 					<div className='note-list'>
-						{NOTES.map((note, i) => (
+						{NOTES.map(note => (
 							<a
 								key={note.slug}
 								href={`${base}notes/${note.slug}/`}
 								className='note-card'
-								style={{ animationDelay: `${0.08 * i}s` }}
 							>
 								<span className='note-card-meta'>
 									{note.date} · {note.readTime}

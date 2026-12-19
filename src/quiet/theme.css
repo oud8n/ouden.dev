@@ -1,0 +1,44 @@
+@import '../assets/quiet/fonts.css';
+
+:root {
+	color-scheme: light;
+	background-color: var(--p);
+	color: var(--ink);
+	--site-black: #080808;
+	--wine: #800020;
+	--p: #f7f5ef;
+	--sheet: #f7f3e9;
+	--ink: #201f1b;
+	--red: var(--wine);
+	--spot: var(--wine);
+	--fog: #e5dfd1;
+	--gray: #59564c;
+	--line: #989486;
+	--grid: #18181012;
+	--g: clamp(18px, 3vw, 82px);
+	--face: 'Unbounded', system-ui, sans-serif;
+	--book: 'Newsreader', Georgia, serif;
+	--caption: 'Space Grotesk', system-ui, sans-serif;
+	--motion-fast: 150ms;
+	--motion-medium: 240ms;
+	--ease-ui: cubic-bezier(.22,.68,.22,1);
+	--mono: 'JetBrains Mono', 'IBM Plex Mono', 'Liberation Mono', monospace;
+}
+:root.dark-theme {
+	color-scheme: dark;
+	--p: var(--site-black);
+	--sheet: #2c2d29;
+	--ink: #f7f5eb;
+	--red: var(--wine);
+	--spot: var(--wine);
+	--fog: #383934;
+	--gray: #bcbcb5;
+	--line: #77776b;
+	--grid: #f8f8ff12;
+}
+
+::view-transition-group(root) { animation-duration: var(--motion-medium); animation-timing-function: var(--ease-ui); }
+@media (prefers-reduced-motion: reduce) {
+	:root { --motion-fast: 0ms; --motion-medium: 0ms; }
+	::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
+}

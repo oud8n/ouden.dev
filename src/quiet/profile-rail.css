@@ -1,0 +1,33 @@
+#rail[data-touch-flow] #track { touch-action: pan-y pinch-zoom; }
+
+@media (max-width: 880px) and (prefers-reduced-motion: no-preference) {
+	#rail.mobile-overlap {
+		--profile-inset: calc(var(--mast-height) + var(--bar-height));
+		--profile-viewport: 100vh;
+		--profile-min: 100vh;
+	}
+	#rail.mobile-overlap #railnav { position: sticky; inset-block-start: var(--mast-height); }
+	#rail.mobile-overlap #track > section {
+		z-index: 1;
+		background-color: var(--p);
+		min-block-size: calc(var(--profile-min) - var(--profile-inset) - env(safe-area-inset-bottom, 0px));
+		scroll-margin-block-start: var(--bar-height);
+	}
+	#rail.mobile-overlap #track > section:not(:last-child) {
+		position: sticky;
+		inset-block-start: min(var(--profile-inset), calc(var(--profile-viewport) - var(--chapter-block, var(--profile-viewport)) - env(safe-area-inset-bottom, 0px)));
+	}
+	@supports (height: 100dvh) {
+		#rail.mobile-overlap { --profile-viewport: 100dvh; --profile-min: 100svh; }
+	}
+}
+
+
+
+#rail #track{isolation:isolate}
+#rail.deck #track{background:var(--p)}
+#rail:is(.deck,.mobile-overlap) #track>section{overflow:clip;isolation:isolate}
+#rail:is(.deck,.mobile-overlap) #track>section>:not(dialog){opacity:var(--ink-alpha,1)}
+#rail:is(.deck,.mobile-overlap) #track>section::after{content:'';position:absolute;inset:0;background:#100e0b;opacity:var(--shade,0);pointer-events:none;z-index:6}
+#rail.mobile-overlap #track{overflow:clip}
+#rail.mobile-overlap #track>section>:not(dialog){scale:var(--mobile-zoom,1);transform-origin:center top}

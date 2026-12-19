@@ -1,6 +1,7 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import '../../App.scss'
+import '../../coast'
+import '../../quiet/theme.css'
 import '../note.scss'
 import { IdempotencyNote } from './IdempotencyNote'
 

@@ -3,13 +3,9 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
 patterns = [
-    # JSX comments: {/* ... */}
     (re.compile(r"\{\/\*[\s\S]*?\*\/\}"), ''),
-    # HTML comments
     (re.compile(r"<!--([\s\S]*?)-->"), ''),
-    # Block comments /* ... */
     (re.compile(r"/\*[\s\S]*?\*/"), ''),
-    # Line comments //... but not after : (avoid http://)
     (re.compile(r"(?<!:)//.*$", re.MULTILINE), ''),
 ]
 exts = ['.ts', '.tsx', '.js', '.jsx', '.css', '.scss', '.html', '.md']

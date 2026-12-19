@@ -1,0 +1,8 @@
+Simple Icons, https://github.com/simple-icons/simple-icons (CC0, individual trademarks belong to their owners).
+Motion and MathJax organization marks from https://github.com/motiondivision and https://github.com/mathjax
+Goose https://github.com/pressly/goose/blob/HEAD/assets/goose_logo.png
+Gorilla https://github.com/gorilla/mux (README logo)
+Media3 play icon https://github.com/androidx/media/blob/release/libraries/ui/src/main/res/drawable-anydpi/exo_icon_circular_play.xml (Apache 2.0)
+TanStack Query and Virtual use the TanStack brand. React Compiler uses the React brand.
+pgx is represented by PostgreSQL. TikZJax is represented by a commutative diagram based on https://tikzjax.com/.
+Motion, MathJax, Goose and Gorilla are simplified monochrome redrawings of the referenced marks.
