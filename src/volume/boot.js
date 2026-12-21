@@ -2,6 +2,7 @@ import {sound} from './foley.js'
 const snap=document.createElement('canvas')
 let start=0,previous=0
 export const length=6850
+const loginKeys='oudendev'
 export function startup(){start=performance.now();previous=0}
 function ease(v){v=Math.min(1,Math.max(0,v));return v*v*(3-2*v)}
 const black='#111110',white='#f6f5eb',gray='#b3b7be'
@@ -75,11 +76,11 @@ export function boot(surface,ms,depress){
    txt('ouden',x+89,y+81,18,black,'left','Strong')
    txt('Password',x+89,y+110,19,black,'left')
    frame(x+88,y+123,ww-106,32)
-   for(let j=0;j<7;j++){
+   for(let j=0;j<loginKeys.length;j++){
     const at=2380+j*117
     if(t>=at){
      b(x+100+j*17,y+135,8,8)
-     if(previous<at){depress(['f','j','s','l','a','h','k'][j]);sound('keys',true)}
+     if(previous<at){depress(loginKeys[j]);sound('keys',true)}
     }
    }
    if(t<2380)b(x+99,y+130,2,19)

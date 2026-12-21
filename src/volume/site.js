@@ -836,7 +836,7 @@ function jacket(i,x,y,W,H,on){
 }
 function backCover(y,nh){
  plateFrame(0,y,w,nh,()=>{
-  cropPrint(photos.skyline,0,0,w,nh,.55,.49,1.02,travel(y,nh)*nh*.09)
+  cropPrint(photos.skyline,0,0,w,nh,.55,.49,quiet?1:1.16,travel(y,nh)*nh*.195)
   const f=c.createLinearGradient(w*.52,0,w,0)
   f.addColorStop(0,'#0000');f.addColorStop(1,'#0f0b0ac0');rect(0,0,w,nh,f)
   const wide=w<540?w*.74:Math.min(w*.475,nh*3.2)
@@ -1107,7 +1107,7 @@ function page(t){
   line(name.toUpperCase(),sx,y+10,20,coal,'Headline')
   toolLink(name,value,w-sx,y+10,()=>link(url),'right',17,verm,'Strong');y+=36
  }
- const nh=Math.round(Math.min(w*(small?.40:.29),layoutHeight*(small?.29:.44)))
+ const nh=Math.round(Math.min(w*(small?.66:.47),layoutHeight*(small?.52:.75)))
  if(visible(y,nh))backCover(y,nh)
  return y+nh
 }
@@ -1284,7 +1284,6 @@ function header(){
   })
  }
  rect(0,80,w,1,'#695947')
- rect(0,79,w*offset/limit||0,2,pink)
  browserBar(active)
  transport()
 }
