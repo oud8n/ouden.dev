@@ -77,7 +77,7 @@ function terminal(){
  const commands=['about','work','projects','contact','help']
  let x=sx,y=113
  for(const name of commands){
-  c.font='20px Jersey';const width=c.measureText(name).width+14
+  c.font='20px Jersey';const width=textWidth(name)+14
   if(x+width>w-sx){x=sx;y+=37}
   rect(x,y,width,32,hot(name)?'#3f4560':'#223047');word(name,x+7,y+16,20,cyan)
   hit(name,x,y,width,32,()=>run(name),true);x+=width+5
@@ -141,11 +141,37 @@ function link(path){window.open(path.startsWith('/')?import.meta.env.BASE_URL+pa
 function hit(id,x,y,a,b,fn,sticky=false){
  hits.push({id,x,y:y-(sticky?0:offset),a,b,fn,sticky})
 }
-function word(s,x,y,size,co=milk,align='left'){label(s,x,y,size,co,align);return c.measureText(s).width}
+const textWidths=new Map(),textBlocks=new Map(),typeMetrics=new Map()
+function known(map,key,max,read){
+ if(map.has(key))return map.get(key)
+ const value=read()
+ if(map.size>=max)map.delete(map.keys().next().value)
+ map.set(key,value)
+ return value
+}
+function textWidth(s){
+ return known(textWidths,c.font+'\u001f'+s,768,()=>c.measureText(s).width)
+}
+function textRows(s,width){
+ return known(textBlocks,c.font+'\u001f'+width+'\u001f'+s,128,()=>{
+  const rows=[]
+  let row=''
+  for(const part of s.split(' ')){
+   if(row&&textWidth(row+' '+part)>width){rows.push(row);row=''}
+   row+=(row?' ':'')+part
+  }
+  rows.push(row)
+  return rows
+ })
+}
+function clearTextMetrics(){
+ textWidths.clear();textBlocks.clear();typeMetrics.clear();readerWidth=0;dirty=true
+}
+function word(s,x,y,size,co=milk,align='left'){label(s,x,y,size,co,align);return textWidth(s)}
 function wrap(s,x,y,W,size,lh,color=body){
- let cur='';c.font=size+'px Jersey'
- for(let part of s.split(' ')){if(cur&&c.measureText(cur+' '+part).width>W){word(cur,x,y,size,color);y+=lh;cur=''}cur+=(cur?' ':'')+part}
- word(cur,x,y,size,color);return y+lh
+ c.font=size+'px Jersey'
+ for(const row of textRows(s,W)){word(row,x,y,size,color);y+=lh}
+ return y
 }
 function anchor(id,title,x,y,fn,size=24,color=cyan,align='left',sticky=false){
  const on=over===id||focus===id
@@ -353,39 +379,23 @@ function selectProject(i){
 }
 const paper='#f6f3eb',coal='#151513',verm='#d32916',cobalt='#17367b'
 const jp='PressJP,Mincho,"Noto Sans CJK JP","Hiragino Kaku Gothic ProN",sans-serif'
-const sources=["assets/train-01-0EiIjUMG.webp", "assets/train-02-MrQkYxNm.webp", "assets/train-03-COxuL2Ke.webp", "assets/train-04-VG70qq2e.webp", "assets/train-05-B9x_NC72.webp", "assets/train-06-DmJKUOlD.webp", "assets/train-07-D7l6Akku.webp", "assets/train-08-B-hyLqro.webp", "assets/train-09-CCz303sh.webp", "assets/train-10-DvYNk9KE.webp", "assets/train-11-CBLGZw1H.webp", "assets/train-12-CyIbtSOW.webp"]
-const frames=[],textures=new Map()
 function loadPlate(path){
  const im=new Image();im.onload=()=>{dirty=true}; im.src=path;return im
 }
-for(const src of sources)frames.push(loadPlate(src))
+const railFrames=[loadPlate('press/rail/01.webp')],railPerson=loadPlate('press/rail/commuter.webp')
 const grain=loadPlate('paper-grain.webp')
-function plate(id,duo=false,cut=false){
- const name=id+':'+duo+':'+cut
- if(textures.has(name))return textures.get(name)
- const im=frames[id];if(!im.naturalWidth)return null
- const v=document.createElement('canvas'),p=v.getContext('2d')
- v.width=im.naturalWidth;v.height=im.naturalHeight
- p.drawImage(im,0,0)
- const d=p.getImageData(0,0,v.width,v.height),a=d.data
- const dark=duo?[28,16,50]:[19,18,17],light=duo?[188,235,77]:[229,213,177]
- for(let y=0;y<v.height;y++)for(let x=0;x<v.width;x++){
-  const i=4*(y*v.width+x)
-  const dot=Math.sin((x+y)*1.13)+Math.sin((x-y)*1.13)
-  const v0=(a[i]- (cut?81:132)+dot*(cut?9:24)) / (cut?50:46)
-  const u=Math.max(0,Math.min(1,.5+v0))
-  for(let k=0;k<3;k++)a[i+k]=dark[k]+(light[k]-dark[k])*u
- }
- p.putImageData(d,0,0);textures.set(name,v);return v
+let grainPattern=null
+function loadRail(){
+ for(let n=railFrames.length+1;n<=12;n++)railFrames.push(loadPlate('press/rail/'+String(n).padStart(2,'0')+'.webp'))
 }
 function line(s,x,y,size,color,face='Grotesk',align='left',max=w){
  c.save();c.fillStyle=color;c.textAlign=align;c.textBaseline='middle'
- c.font=size+'px '+face;c.fillText(s,x,y,max);const width=Math.min(max,c.measureText(s).width);c.restore();return width
+ c.font=size+'px '+face;c.fillText(s,x,y,max);const width=Math.min(max,textWidth(s));c.restore();return width
 }
 function type(s,x,y,width,height,color,weight=0,face='Headline'){
  c.save();c.translate(x,y)
  c.font='120px '+face;c.textAlign='left';c.textBaseline='alphabetic'
- const met=c.measureText(s),up=met.actualBoundingBoxAscent||84,down=met.actualBoundingBoxDescent
+ const met=known(typeMetrics,face+'\u001f'+s,128,()=>c.measureText(s)),up=met.actualBoundingBoxAscent||84,down=met.actualBoundingBoxDescent
  c.scale(width/(met.actualBoundingBoxLeft+met.actualBoundingBoxRight||met.width),height/(up+down))
  c.fillStyle=c.strokeStyle=color;c.lineWidth=weight;c.lineJoin='round'
  if(weight)c.strokeText(s,met.actualBoundingBoxLeft,up)
@@ -393,24 +403,24 @@ function type(s,x,y,width,height,color,weight=0,face='Headline'){
 }
 function dots(x,y,a,b,alpha=.105){
  if(!grain.naturalWidth)return
- c.save();c.globalAlpha=alpha;c.fillStyle=c.createPattern(grain,'repeat');c.fillRect(x,y,a,b);c.restore()
+ c.save();c.globalAlpha=alpha;c.fillStyle=grainPattern??=c.createPattern(grain,'repeat');c.fillRect(x,y,a,b);c.restore()
 }
 function ring(x,y,r,co){
  c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=co;c.fill()
 }
-function commuter(x,y,H,night){
- const im=plate(6,night,true);if(!im)return
+const railPersonClip=new Path2D('M300 111L311 97 329 90 348 94 353 111 348 140 343 147 357 160 374 165 390 187 405 228 412 266 395 298 363 288 352 341 378 379 375 392 303 392 305 360 295 345 298 308 291 285 294 248 290 206 301 161 310 153 312 143 300 139 303 130 295 125Z')
+function commuter(x,y,H){
+ if(!railPerson.naturalWidth)return
  c.save();c.translate(x,y);c.scale(H/293,H/293)
- c.translate(-341,-92)
- c.clip(new Path2D('M300 111L311 97 329 90 348 94 353 111 348 140 343 147 357 160 374 165 390 187 405 228 412 266 395 298 363 288 352 341 378 379 375 392 303 392 305 360 295 345 298 308 291 285 294 248 290 206 301 161 310 153 312 143 300 139 303 130 295 125Z'))
- c.drawImage(im,0,0);c.restore()
+ c.translate(-341,-92);c.clip(railPersonClip)
+ c.drawImage(railPerson,0,0);c.restore()
 }
-function trainBand(t,x,y,width,height,alt=false,slope=0){
+function trainBand(t,x,y,width,height,slope=0){
  c.save();c.translate(x,y);c.transform(1,slope,0,1,0,0)
- const id=quiet?0:Math.floor(t*8)%frames.length
- const im=plate(id,alt)||plate(0,alt)
+ const id=quiet?0:Math.floor(t*8)%12
+ const im=railFrames[id]?.naturalWidth?railFrames[id]:railFrames[0]
  rect(0,0,width,height,coal)
- if(im)c.drawImage(im,0,55,680,222,0,0,width,height)
+ if(im.naturalWidth)c.drawImage(im,0,55,680,222,0,0,width,height)
  c.restore()
 }
 function railCover(t,H){
@@ -432,12 +442,12 @@ function railCover(t,H){
  c.restore()
  const start=H*(portrait?.71:.706)+shift*.59
  const rise=H*(portrait?.158:.183)
- trainBand(t,0,start,w,H*.42,duo,-rise/w)
+ trainBand(t,0,start,w,H*.42,-rise/w)
  c.save();c.transform(1,-rise/w,0,1,0,start)
  rect(0,-8,w,6,red);rect(0,-2,w,2,fg)
  c.restore()
  const hy=cy-radius*.706-shift*.24,personH=H-hy+H*.11
- commuter(cx-.008*w,hy,personH,duo)
+ commuter(cx-.008*w,hy,personH)
  const column=portrait?23:Math.min(30,w*.041)
  const rx=w-sx*.78-column,ry=portrait?H*.042:H*.052
  rect(rx-4,ry-5,column+8,4*column+13,fg)
@@ -689,6 +699,7 @@ function cover(t,H){
  }else art(issue,H,t,true)
 }
 function turn(n){
+ if(n===3||n===4)loadRail()
  coverElapsed=0
  previousIssue=issue;issue=n;midnight=n===4||n===2;turnStart=performance.now()
  dirty=true
@@ -835,15 +846,9 @@ function backCover(y,nh){
 }
 
 function prose(str,x,y,width,size=17,lh=22,color=coal,face='Grotesk'){
- let row=''
  c.font=size+'px '+face
- for(const word of str.split(' ')){
-  if(row&&c.measureText(row+' '+word).width>width){
-   line(row,x,y,size,color,face);y+=lh;row=''
-  }
-  row+=(row?' ':'')+word
- }
- line(row,x,y,size,color,face);return y+lh
+ for(const row of textRows(str,width)){line(row,x,y,size,color,face);y+=lh}
+ return y
 }
 
 
@@ -1148,7 +1153,7 @@ function kit(y,W,t,measureOnly){
  const size=w<630?15:17
  for(let j=0;j<groups.length;j++){
   const k=groups[j],title=labels[j],id='Group '+k
-  c.font=size+'px Strong';const len=Math.ceil(c.measureText(title).width)+19
+  c.font=size+'px Strong';const len=Math.ceil(textWidth(title))+19
   if(x+len>sx+W){x=sx;y+=36}
   if(!measureOnly){
    if(selection===k)rect(x+5,y+29,len-10,2,lemon)
@@ -1271,7 +1276,7 @@ function header(){
   const names=items.map(n=>n==='Home'?'oud8n':n)
   const size=m?16:18
   c.font=size+'px Strong'
-  let total=names.reduce((a,s)=>a+c.measureText(s).width,0),x=pad
+  let total=names.reduce((a,s)=>a+textWidth(s),0),x=pad
   items.forEach((v,i)=>{
    const id='nav '+v,a=line(names[i],x,62,size,v===active||hot(id)?pink:paper,'Strong')
    hit(id,x-5,45,a+10,34,()=>go(v),true)
@@ -1367,6 +1372,7 @@ function historyMove(){
 
 export function init(settings){
  store=settings;quiet=settings.quiet;loadIcons().catch(()=>{})
+ for(const event of ['loadingdone','loadingerror'])document.fonts.addEventListener(event,clearTextMetrics)
  works.forEach((item,i)=>{let img=new Image();img.onload=()=>dirty=true;img.src=item[1];pic[i]=img})
  for(let event of ['play','pause','error'])audio.addEventListener(event,()=>dirty=true)
  history.scrollRestoration='manual';addEventListener('popstate',historyMove)

@@ -71,21 +71,27 @@ function track(){
 function toggle(){power=!power;prefs();if(!power)begin()}
 media.onchange=()=>{quiet=media.matches;if(quiet)skip();prefs()}
 desk.init({zoom:magnify,motion:v=>{quiet=v;prefs()},quiet})
-let lastWidth=0,lastHeight=0,resizeFrame=0
+let lastWidth=0,lastHeight=0,resizeFrame=0,resizeTimer=0
 function scheduleResize(){
  if(!resizeFrame)resizeFrame=requestAnimationFrame(()=>{resizeFrame=0;resize()})
 }
-function resize(){
- if(lastWidth===innerWidth&&lastHeight===innerHeight&&screenOnly===handheld.matches)return
- const barsOnly=screenOnly&&lastWidth===innerWidth&&handheld.matches
- lastWidth=innerWidth;lastHeight=innerHeight
+function resize(settledHeight=0){
+ clearTimeout(resizeTimer);resizeTimer=0
+ const width=innerWidth,height=innerHeight,phone=handheld.matches
+ if(lastWidth===width&&lastHeight===height&&screenOnly===phone)return
+ const barsOnly=screenOnly&&lastWidth===width&&phone
+ if(barsOnly&&height!==settledHeight){
+  resizeTimer=setTimeout(()=>resize(height),150)
+  return
+ }
+ lastWidth=width;lastHeight=height
  if(barsOnly){
   desk.fitGlass()
   renderer?.resize();dirty=true
   return
  }
- if(screenOnly!==handheld.matches){
-  screenOnly=handheld.matches;duration=0;keepPage=false;scrollStart=-1
+ if(screenOnly!==phone){
+  screenOnly=phone;duration=0;keepPage=false;scrollStart=-1
   zoom=screenOnly||scrollY>0;z=Number(zoom);desk.entry(0)
  }
  desk.resizeDesk(screenOnly);prefs()

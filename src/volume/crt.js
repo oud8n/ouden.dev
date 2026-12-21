@@ -111,8 +111,10 @@ export function model(canvas,shapes,surface){
 
  function resize(){
   room?.resize()
-  cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()
-  r.setDrawingBufferSize(innerWidth,innerHeight,Math.min(2,devicePixelRatio,(soft?720:2250)/Math.max(innerWidth,innerHeight)))
+  const width=innerWidth,height=innerHeight
+  cam.aspect=width/height;cam.updateProjectionMatrix()
+  const density=Math.min(2,devicePixelRatio,(soft?720:2250)/Math.max(width,height))
+  if(canvas.width!==Math.floor(width*density)||canvas.height!==Math.floor(height*density))r.setDrawingBufferSize(width,height,density)
   const size=tube.uniforms.res.value
   if(size.x!==surface.width||size.y!==surface.height){
    tex.dispose();tex.needsUpdate=true
