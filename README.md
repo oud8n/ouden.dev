@@ -23,6 +23,6 @@ Open the printed local URL at `/ouden.dev/`. The production build writes a stati
 - `work/` and `notes/`: the HTML brief and note entries. The interactive articles are built from `src/notes/`.
 - `cv/cv.html`: the printable CV. The downloadable PDF remains at `/ouden.dev/cv.pdf`.
 
-The default player features Radiohead's *All I Need* through Spotify; no song file is bundled. When a separately authorized local playback service is already listening on port 43214, run `VITE_NOW_PLAYING=1 npm run dev` for current playback. The Vite adapter exposes only `GET /ouden.dev/api/now` on loopback; it does not handle OAuth, copy credentials, or forward browser headers. Without the adapter the featured track still works. Production deployments that want live playback must supply their own same-origin read-only endpoint and opt in at build time.
+The default player features Radiohead's *Idioteque* through Spotify; no song file is bundled. When a separately authorized local playback service is already listening on port 43214, run `VITE_NOW_PLAYING=1 npm run dev` for current playback. The Vite adapter exposes only `GET /ouden.dev/api/now` on loopback; it does not handle OAuth, copy credentials, or forward browser headers. Without the adapter the featured track still works. Production deployments that want live playback must supply their own same-origin read-only endpoint and opt in at build time.
 
 The project license applies to code. Included third-party licenses and notices remain with the assets; the photos and portfolio content are not a stock asset library.

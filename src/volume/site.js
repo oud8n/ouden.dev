@@ -219,7 +219,7 @@ let readerWidth=0,bookRows=[],bookHeight=0,articleScroll=0,volumeError=false
 const hot=id=>over===id||focus===id
 const visible=(y,b)=>y<offset+h&&y+b>offset
 let large=false
-const fallback={id:'5Qv2Nby1xTr9pQyjkrc94J',name:'All I Need',artist:'Radiohead'}
+const fallback={id:'0XFZeItaZHlOOYgWSdh8O7',name:'Idioteque',artist:'Radiohead',image:'https://image-cdn-fa.spotifycdn.com/image/ab67616d00001e02f1ac4f358752b321586b3d78'}
 let song=fallback
 const musicPanel=document.querySelector('#spotify')
 const player=musicPanel.querySelector('iframe'),listen=document.querySelector('#listen')
@@ -246,18 +246,27 @@ function showTrack(){
  art.hidden=true
  art.onload=()=>art.hidden=false
  art.onerror=()=>art.hidden=true
- art.src=song.image||'https://i.scdn.co/image/ab67616d00001e02de3c04b5fc750b68899b20a9'
+ art.src=song.image||fallback.image
  musicPanel.querySelector('a').href='https://open.spotify.com/track/'+song.id
  musicPanel.querySelector('strong').textContent=song===fallback?'Featured':'Now playing'
  musicPanel.querySelector('.record span').textContent=song.artist+' — '+song.name
 }
-listen.onclick=()=>{
+function loadPlayer(){
+ if(player.hasAttribute('src'))return
  player.src='https://open.spotify.com/embed/track/'+song.id
  listen.disabled=true;listen.textContent='Loading Spotify…'
  playerTimer=setTimeout(()=>{
   resetPlayer()
   listen.textContent='Player unavailable · Retry'
  },8000)
+}
+listen.onclick=loadPlayer
+function listenHere(){
+ if(musicPanel.hidden){
+  musicPanel.hidden=false;showTrack()
+  musicPanel.querySelector('a').focus({preventScroll:true})
+ }
+ loadPlayer()
 }
 function play(){
  musicPanel.hidden=!musicPanel.hidden
@@ -955,7 +964,7 @@ function listening(y,W,small){
  line('ミュージック',sx+W,y+18,18,verm,jp,'right')
  y+=52
  if(visible(y,side)){
-  const src=song.image||'https://i.scdn.co/image/ab67616d00001e02de3c04b5fc750b68899b20a9'
+  const src=song.image||fallback.image
   if(artSrc!==src){
    artSrc=src;sleeve=new Image();sleeve.crossOrigin='anonymous'
    sleeve.onload=()=>dirty=true;sleeve.src=src
@@ -968,7 +977,7 @@ function listening(y,W,small){
  line(song.name,tx,y+side*.48,small?21:30,nightInk,'Strong','left',tw)
  line(song.artist,tx,y+side*.78,small?17:20,coal,'Grotesk','left',tw)
  y+=side+24
- toolLink('Spotify track','Open track',sx,y,()=>link('https://open.spotify.com/track/'+song.id),'left',17,coal,'Strong')
+ toolLink('Listen here','Listen here',sx,y,listenHere,'left',17,coal,'Strong')
  toolLink('Spotify profile','My Spotify profile',w-sx,y,()=>link(profile),'right',17,verm,'Strong')
  return y+42
 }
