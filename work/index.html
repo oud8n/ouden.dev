@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ouden — Selected work & contact</title>
+<meta name="description" content="Ouden, fullstack developer from the Netherlands. Selected web, desktop and Android projects, engineering notes and contact details.">
+<link rel="icon" href="/favicon.webp">
+<link rel="stylesheet" href="/work/print.css?v=5"><link rel="stylesheet" href="/masthead.css"></head><body>
+<header class="issue"><a class="home" href="../">Ouden</a><nav><a href="#experience">Work</a><a href="#projects">Projects</a><a href="#writing">Notes</a><a href="#contact">Contact</a></nav></header>
+<main>
+<section id="intro"><div>
+<h1>In brief</h1><div class="role">Fullstack developer</div>
+<p>I’m Ouden, based in the Netherlands. At Taskforce I work on Flip Flow, from the forms people fill out to the API that saves them. My own projects include a physics exam trainer and a time tracker for Linux.</p>
+<div class="links"><a class="primary" href="mailto:skipyy1@proton.me">Email me</a><a href="../cv.pdf">CV</a><a href="https://github.com/oud8n">GitHub</a></div>
+</div><figure><img src="/press/name.svg" alt="Ouden"><b>VOL. 02</b><span lang="ja">デベロッパー</span></figure></section>
+<dl>
+<div><dt>Client work</dt><dd>TypeScript, NestJS, React</dd></div>
+<div><dt>Personal projects</dt><dd>Go, PostgreSQL, SQLite</dd></div>
+<div><dt>Languages</dt><dd>English and Russian</dd></div>
+<div><dt>Open to</dt><dd>Remote, full-time or contract</dd></div>
+</dl>
+<section id="experience">
+<h2><span>At <a href="https://taskforce.now/">Taskforce</a></span><i lang="ja">ツール</i></h2>
+<article><div><h3><a href="https://flipflow.fund/">Flip Flow</a></h3><small>Jul 2026 – present</small></div>
+<div><p>Suppose you submit an application on a train. The server saves it, but you lose signal before the reply arrives. What happens when your phone tries again?</p>
+<p>I worked on the retry logic. The client sends a key with each submission. If the server sees the same key again, it returns the first response. We made that the default for write requests so new endpoints get the same protection.</p>
+<p>I also fixed a race between simultaneous login attempts and built a form generator that other screens can reuse.</p></div>
+<a href="../notes/idempotency/">Read the code</a></article>
+</section>
+<section id="projects"><h2><span>Selected work</span><i lang="ja">ワークス</i></h2>
+<article><h3>physics.ai</h3><div><p>Students use physics.ai to practise for the EGE and OGE physics exams. One model writes a problem. A second solves it without seeing the proposed answer. The server checks the result before the question reaches a student.</p><p>Each hint costs credits. I moved the balance check and the debit into one PostgreSQL statement so two requests can’t spend the same credits.</p><small>Go · PostgreSQL · Next.js</small></div><a href="../notes/llm-physics/">How it works</a></article>
+<article><h3>chronly</h3><div><p>I built chronly to find out how much time I spend on each project in Hyprland. It groups window activity by project. The log stays in a local SQLite database on the machine that collected it.</p><small>Go · Wails · React · SQLite</small></div><a href="https://github.com/oud8n/chronly">View source</a></article>
+<article><h3>Nymph</h3><div><p>A fragrance storefront with a searchable catalog, scent stories and product variants.</p><small>Next.js · Payload · PostgreSQL</small></div><a href="https://nymphe.vercel.app/">View storefront</a></article>
+<article><h3>GoEdit</h3><div><p>An Android editor for trimming action-camera footage and exporting clips at 4K or 720p. In development.</p><small>Kotlin · Media3 · FFmpeg</small></div><a href="https://github.com/oud8n/goedit">View source</a></article>
+<article><h3>ouden.dev</h3><div><p>The <a href="../">CRT edition</a> draws the site on a canvas and maps it onto curved glass in WebGL.</p><small>React · TypeScript · Vite</small></div><a href="https://github.com/oud8n/ouden.dev">View source</a></article>
+</section>
+<section id="writing"><h2><span>Notes</span><i lang="ja">ノート</i></h2><a href="../notes/credits/"><span class="jacket" style="background-image:url(/press/skyline.png)"><img src="/press/name.svg" alt=""><span>CREDITS</span></span>Credits without a mutex: let PostgreSQL count the money<small>01 &nbsp; 8 min read</small></a>
+<a href="../notes/llm-physics/"><span class="jacket" style="background-image:url(/press/optic.png)"><img src="/press/name.svg" alt=""><span>PHYSICS</span></span>Don’t trust the generator: self-checking physics problems<small>02 &nbsp; 9 min read</small></a>
+<a href="../notes/idempotency/"><span class="jacket" style="background-image:url(/press/silver.png)"><img src="/press/name.svg" alt=""><span>RETRY LOGIC</span></span>Idempotency keys, on by default<small>03 &nbsp; 7 min read</small></a>
+<h3 class="forthcoming">On the desk</h3><div class="planned"><span class="jacket" style="background-image:url(/press/bridge.png)"><img src="/press/name.svg" alt=""><span>LOGIN</span></span><small>Next</small>The race condition in my login rate limiter</div><div class="planned"><span class="jacket" style="background-image:url(/press/lamp.png)"><img src="/press/name.svg" alt=""><span>SQLITE</span></span><small>Planned</small>SQLITE_BUSY and a desktop app that writes from three places</div><div class="planned"><span class="jacket" style="background-image:url(/press/field.png)"><img src="/press/name.svg" alt=""><span>IMPORT</span></span><small>Planned</small>Importing a problem bank that wasn’t built to be imported</div><div class="planned"><span class="jacket" style="background-image:url(/press/coupe.png)"><img src="/press/name.svg" alt=""><span>FORMS</span></span><small>Planned</small>Refactoring forms without changing a pixel</div></section>
+<section><h2><span>Off duty</span><i lang="ja">スナップ</i></h2><p>I love cars and photography. I’m saving up for a used Japanese car. At home I play guitar, write code for fun and explore machine learning.</p></section><section><h2><span>Spotify</span><i lang="ja">ミュージック</i></h2><a href="https://open.spotify.com/user/31xlxiqoaw33u2icxtk3pr664lva">My Spotify profile</a></section></main>
+<footer id="contact"><h2>Contact</h2><a href="mailto:skipyy1@proton.me">skipyy1@proton.me</a><a href="https://t.me/oud8n">Telegram</a><a href="https://discord.gg/VKqSreqpHw">Discord</a><a href="../">Back to the computer</a></footer>
+</body></html>

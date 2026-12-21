@@ -1,0 +1,84 @@
+@font-face{font-family:PressJP;src:url(../press/katakana.otf)}
+@font-face{font-family:Condensed;src:url(../barlow-condensed-700.woff2)}
+@font-face{font-family:Space;src:url(../space-grotesk-500.woff2)}
+@font-face{font-family:Space;src:url(../assets/space-grotesk-700-RjhwGPKo.woff2);font-weight:700}
+@font-face{font-family:Mono;src:url(../assets/ibm-plex-mono-700-V4hXMJh8.woff2)}
+:root{--ink:#111215;--paper:#f6f3eb;--red:#c22710;--gold:#ffcf21;--thin:#b7b2a7}
+*{box-sizing:border-box}
+body{margin:0 auto;background:var(--paper);color:var(--ink);font:17px/1.48 Space,sans-serif}
+header,footer{background:var(--ink);color:var(--paper);padding:14px max(5vw,calc((100vw - 1200px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{border-top:5px solid var(--gold)}
+nav,.links{display:flex;align-items:center;gap:clamp(12px,3vw,42px)}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:1px}
+header a,.links a,footer a,#writing a{text-decoration:none}
+.home{color:var(--gold);font:italic 28px/1 Condensed;letter-spacing:-.03em}
+main{width:min(1200px,90%);margin:clamp(18px,3.8vw,60px) auto}
+#intro{display:grid;grid-template-columns:1.04fr 1fr;gap:4%;align-items:center}
+figure{order:-1;position:relative;margin:0;background:#111 url(../press/driver.png) center 40%/cover;aspect-ratio:1.14;border-bottom:7px solid var(--gold);isolation:isolate}
+figure:before,.jacket:before{content:"";position:absolute;inset:0;background:url(../paper-grain.webp);opacity:.16;pointer-events:none}
+figure img{position:absolute;width:96%;height:24%;left:2%;top:3%}
+figure span,.jacket span{position:absolute;bottom:7%;right:4%;font:clamp(18px,2.1vw,30px)/1 PressJP,sans-serif;transform:rotate(-5deg);background:var(--gold);color:var(--ink);padding:.22em .4em}
+figure b{position:absolute;bottom:6%;left:4%;background:var(--ink);color:var(--gold);font:15px Mono;padding:4px 8px}
+h1,h2,h3,p{margin:0}
+h1,h2,.role{font-family:Condensed,sans-serif;font-weight:400;text-transform:uppercase;line-height:.96;letter-spacing:-.025em}
+h1{font-size:clamp(54px,8.5vw,125px);transform:skew(-9deg);margin:0 0 .11em .04em}
+.role{font-size:clamp(23px,3.3vw,51px);color:var(--red)}
+#intro p{font-size:clamp(16px,1.56vw,22px);max-width:39em;line-height:1.36;margin:1.25em 0}
+.links{gap:20px;font-weight:700}.links a{text-decoration:underline}
+.links .primary{padding:10px 20px;background:var(--ink);color:var(--gold);text-decoration:none}
+dl{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:22px 0;border-block:1px solid var(--ink);margin:38px 0 0}
+dt,small,.kicker{color:var(--red);font:14px/1.5 Mono,monospace}
+dt{text-transform:uppercase}dd{margin:4px 0 0}
+main section+section,dl+section{margin-top:64px}
+h2{display:flex;align-items:center;gap:1em;justify-content:space-between;font-size:clamp(38px,5.7vw,80px);margin-bottom:26px}
+h2 span{display:inline-block;transform:skew(-9deg);margin-left:.055em}
+h2 i{font:clamp(13px,1.7vw,21px)/1 PressJP,sans-serif;white-space:nowrap;letter-spacing:0;background:var(--ink);color:var(--paper);padding:.4em .5em;transform:skew(-6deg)}
+article{display:grid;grid-template-columns:1fr 2.45fr .72fr;gap:3%;align-items:start;border-top:1px solid var(--thin);padding:24px 0}
+article p+p{margin-top:.7em}
+article small{display:block;margin-top:12px}
+article>a{justify-self:end;text-align:right;font-size:16px}
+h3{font-size:clamp(24px,2.5vw,38px);letter-spacing:-.055em;line-height:1.1}
+#writing{display:grid;grid-template-columns:repeat(3,1fr);gap:38px 3%}
+#writing h2{grid-column:1/-1;margin-bottom:0}
+#writing a{font-weight:700;font-size:clamp(16px,1.6vw,23px);line-height:1.2}
+.jacket{display:block;position:relative;background:var(--ink) center/cover;aspect-ratio:1.25;margin-bottom:14px;overflow:hidden}
+.jacket img{position:absolute;width:94%;height:26%;left:3%;top:4%}
+.jacket span{font:clamp(24px,3.2vw,45px)/.9 Condensed,sans-serif;background:var(--ink);color:var(--gold);letter-spacing:-.02em}
+#writing small{display:block;margin-top:12px;font-size:13px}
+footer{padding-block:32px;flex-wrap:wrap}footer h2{font-size:40px;margin:0;color:var(--gold)}
+a:hover, a:focus-visible{color:var(--red);text-decoration:underline}
+header a:hover,footer a:hover,.links .primary:hover,header a:focus-visible,footer a:focus-visible{color:var(--gold)}
+.reading{max-width:710px}.reading h1{font-size:clamp(46px,6.6vw,84px);margin:.3em 0 .4em}.reading h2{display:block;font-size:36px;margin:1.1em 0 .4em}.reading p{margin:1em 0;font-size:19px}
+pre{overflow:auto;background:var(--ink);color:var(--gold);padding:20px;font:15px/1.5 monospace}
+@media(max-width:760px){
+ body{font-size:16px}header{font-size:14px;gap:8px}.home{font-size:23px}
+ #intro{display:flex;flex-direction:column;gap:22px}figure{width:100%;aspect-ratio:1.28}
+ #intro p{margin:16px 0}dl{grid-template-columns:repeat(2,1fr);margin-top:26px}
+ main section+section,dl+section{margin-top:42px}
+ article{display:flex;flex-direction:column;gap:14px;padding:20px 0}article small{margin-top:8px}
+ #writing{grid-template-columns:1fr 1fr;gap:28px 16px}
+ .jacket{aspect-ratio:.86}.jacket span{font-size:18px}
+ footer{align-items:flex-start;flex-direction:column}
+}
+@media(max-width:375px){header{font-size:13px}.home{font-size:19px}nav{gap:9px}h2{gap:10px;font-size:34px}}
+
+#writing a{display:flex;flex-direction:column}
+#writing small{margin-top:auto;padding-top:12px}
+#writing a:nth-of-type(2) img{filter:hue-rotate(86deg) brightness(1.38)}
+#writing a:nth-of-type(3) img{filter:hue-rotate(219deg)}
+#writing a:nth-of-type(4) img{filter:hue-rotate(40deg) brightness(1.6)}
+#writing a:nth-of-type(5) img{filter:hue-rotate(88deg) brightness(1.6)}
+#writing a:nth-of-type(6) img{filter:hue-rotate(216deg)}
+#writing a:nth-of-type(3) .jacket{background-position:center 25%}
+#writing a:nth-of-type(4) .jacket{background-position:center 9%}
+@media(min-width:761px){#writing .jacket{aspect-ratio:1.04}}
+
+.forthcoming{grid-column:1/-1;border-top:2px solid;padding-top:24px}
+.planned{font-weight:bold;line-height:1.28}.planned small{color:var(--red);text-transform:uppercase;margin-bottom:8px}
+#writing .planned .jacket{aspect-ratio:1.12}
+h2 i,figure span{transform:none;font-size:clamp(16px,2vw,22px)}
+@media(min-width:761px){#writing{grid-template-columns:repeat(12,1fr)}#writing a{grid-column:span 4}.planned{grid-column:span 3}}
+
+@font-face{font-family:Mincho;src:url(../press/mincho.otf)}
+h2 i,figure span{font-family:Mincho,PressJP,sans-serif}
+h2 i{background:none;color:var(--ink);border-left:3px solid var(--red);padding-block:0}

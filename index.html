@@ -1,38 +1,61 @@
 <!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<link rel="icon" type="image/webp" href="/favicon.webp" sizes="64x64" />
-		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-		<title>ouden | fullstack developer</title>
-		<meta
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ouden — Volume 02</title>
+<meta
 			name="description"
 			content="Ouden — fullstack developer from the Netherlands. Go, TypeScript and React." />
-		<meta property="og:type" content="website" />
-		<meta property="og:title" content="ouden | fullstack developer" />
-		<meta
+<meta property="og:type" content="website" />
+<meta property="og:title" content="ouden | fullstack developer" />
+<meta
 			property="og:description"
 			content="Ouden — fullstack developer from the Netherlands. Go, TypeScript and React." />
-		<meta property="og:url" content="https://oud8n.github.io/ouden.dev/" />
-		<meta property="og:image" content="https://oud8n.github.io/ouden.dev/og.png" />
-		<meta property="og:image:width" content="1200" />
-		<meta property="og:image:height" content="630" />
-		<meta property="og:image:alt" content="Ouden, fullstack developer. Go, TypeScript, React." />
-		<meta name="twitter:card" content="summary_large_image" />
-		<meta name="twitter:image" content="https://oud8n.github.io/ouden.dev/og.png" />
-		<meta name="twitter:title" content="ouden | fullstack developer" />
-		<meta
+<meta property="og:url" content="https://oud8n.github.io/ouden.dev/" />
+<meta property="og:image" content="https://oud8n.github.io/ouden.dev/og.png" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Ouden, fullstack developer. Go, TypeScript, React." />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://oud8n.github.io/ouden.dev/og.png" />
+<meta name="twitter:title" content="ouden | fullstack developer" />
+<meta
 			name="twitter:description"
 			content="Ouden — fullstack developer from the Netherlands. Go, TypeScript and React." />
-		<script>
-			try {
-				if (localStorage.getItem('theme') === 'dark')
-					document.documentElement.classList.add('dark-theme')
-			} catch {}
-		</script>
-	</head>
-	<body>
-		<div id="root"></div>
-		<script type="module" src="/src/main.tsx"></script>
-	</body>
-</html>
+<link rel="icon" href="favicon.webp">
+<style>
+@font-face{font-family:Mincho;src:url(/press/mincho.otf)}
+@font-face{font-family:PressJP;src:url(/press/katakana.otf)}
+@font-face{font-family:Speed;src:url(/assets/unbounded-800-CN2Hxyoo.woff2)}
+@font-face{font-family:Headline;src:url(/barlow-condensed-700.woff2)}
+@font-face{font-family:Strong;src:url(/assets/space-grotesk-700-RjhwGPKo.woff2)}
+@font-face{font-family:Grotesk;src:url(/space-grotesk-500.woff2)}
+@font-face{font-family:Typewriter;src:url(/assets/ibm-plex-mono-700-V4hXMJh8.woff2)}
+@font-face{font-family:Jersey;src:url(/Jersey.ttf)}@font-face{font-family:Mono;src:url(/ibm-plex-mono-400.woff2)}
+html,body{margin:0;overflow-anchor:none;overscroll-behavior-y:none;scrollbar-width:none;background:#100f12;width:100%;height:100%;font:16px Mono,monospace;color:#fff4db}
+#tube{position:fixed;inset:0;display:block;width:100%;height:100%;height:100dvh;touch-action:pan-y pinch-zoom;outline:0}
+#plain{max-width:95vw;max-height:92svh;box-shadow:0 0 0 12px #292527,0 0 0 25px #c8bda7;border-radius:4%;position:fixed;inset:0;margin:auto;touch-action:pan-y pinch-zoom}
+@media(max-width:720px),(pointer:coarse) and (max-height:540px),(max-aspect-ratio:21/25){
+ html,body{background:black}
+ #plain{width:100%;height:100%;height:100dvh;max-width:none;max-height:none;box-shadow:none;border-radius:4% / 2%}
+}
+#access:not(:focus-within){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+#access:focus-within{position:fixed;left:0;bottom:0;padding:8px;display:flex;flex-wrap:wrap;background:#121020;gap:6px;max-width:98vw}
+button{color:inherit;background:#393443;border:1px solid;padding:5px;font:inherit}
+#command,#speech,.skip:not(:focus){position:fixed;top:0;left:0;opacity:0;width:1px;height:1px;pointer-events:none;border:0;padding:0;font-size:16px}
+.skip:focus{position:fixed;left:12px;top:12px;z-index:10;background:#111429;color:#91e7ec;padding:12px}
+
+#spotify{position:fixed;z-index:10;bottom:9vh;left:50%;transform:translateX(-50%);width:min(390px,94vw);padding:10px;background:#111215;color:#f6f3eb;border:1px solid #716e62;box-shadow:0 10px 50px #0009;font:15px Strong,sans-serif}
+#spotify iframe:not([hidden]){border:0;display:block;width:100%;height:152px}
+#spotify .record{display:flex;align-items:center;gap:14px;font:18px/1.35 Strong,sans-serif;overflow-wrap:anywhere}
+#spotify img{width:62px;height:62px}
+#spotify #listen{width:100%;margin-top:12px;background:#ffcf21;color:#111;border:0;padding:9px}
+#spotify iframe{margin-top:10px}
+#spotify div{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+#spotify a{color:#ffcf21}
+#spotify button{background:transparent;cursor:pointer}
+</style>
+<body><a class="skip" href="./work/">Read the short HTML version</a>
+<input id="command" aria-label="Terminal command" maxlength="60" autocomplete="off" autocapitalize="off" spellcheck="false" disabled>
+<div role="status" id="speech"></div>
+<noscript><style>
+@font-face{font-family:Speed;src:url(/assets/unbounded-800-CN2Hxyoo.woff2)}#tube{display:none}</style><p>Ouden — Volume 02. <a style="color:#91e7ec" href="./work/">Projects, CV and contact</a></p></noscript><canvas id="tube" aria-label="Ouden's computer. Scroll to read the website. Tab for links, Escape to go home."></canvas><div id="access"></div>
+<aside id="spotify" hidden><div><strong>Radiohead</strong><a target="_blank" rel="noopener">Open Spotify</a><button type="button">Hide</button></div><section class="record"><img alt="" hidden><span></span></section><button id="listen">Listen here</button><iframe hidden title="Spotify player"  allow="autoplay; encrypted-media; fullscreen; picture-in-picture"></iframe></aside><audio preload="none"></audio><script type="module" src="/src/volume/app.js"></script></body></html>

@@ -1,41 +1,28 @@
-# { ouden }
+# Ouden · Volume 02
 
-My personal portfolio site — built with React, TypeScript, Vite and SCSS.
-Live at [oud8n.github.io/ouden.dev](https://oud8n.github.io/ouden.dev/).
+The CRT portfolio is a canvas magazine inside a Macintosh-style computer. Read [In brief](work/index.html) without JavaScript, or open the editorial notes directly.
 
-## Open source
+## Local development
 
-This site is open source. If you're building your own portfolio and see
-something here you like — a component, an animation, the ASCII donut, the
-whole layout — feel free to grab it. No need to ask, no need to credit,
-just take what's useful and make it yours.
+Use Node 24 and the existing Vite scripts.
 
-## Stack
-
-- React 19 + TypeScript
-- Vite
-- SCSS (no component libraries, no Tailwind)
-- Everything else (the terminal chrome, the marquee, the ASCII 3D donut) is
-  hand-rolled, no extra dependencies
-
-## Running locally
-
-```bash
-npm install
-npm run dev      # dev server
-npm run build    # production build
-npm run lint     # eslint
+```sh
+npm install --legacy-peer-deps
+npm run dev
+npm run lint
+npm run build
+npm run preview
 ```
 
-## Structure
+Open the printed local URL at `/ouden.dev/`. The production build writes a static site to `dist/`; it does not need the design mockup or a backend.
 
-```
-src/
-  components/   one component per section (Hero, About, Stack, Experience, ...)
-  data/         copy and content, kept separate from markup
-  hooks/        the interactive bits (ASCII rendering, marquee, magnetic hover, ...)
-```
+## Layout
 
-## License
+- `src/volume/`: the boot, magazine, screen, terminal, music and audio interactions; Three.js is lazy-loaded on desktop.
+- `volume-media/`: selected print assets, project images, fonts, sound effects and their notices.
+- `work/` and `notes/`: the HTML brief and note entries. The interactive articles are built from `src/notes/`.
+- `cv/cv.html`: the printable CV. The downloadable PDF remains at `/ouden.dev/cv.pdf`.
 
-MIT — READ --> [LICENSE](./LICENSE).
+The default player features Radiohead's *All I Need* through Spotify; no song file is bundled. When a separately authorized local playback service is already listening on port 43214, run `VITE_NOW_PLAYING=1 npm run dev` for current playback. The Vite adapter exposes only `GET /ouden.dev/api/now` on loopback; it does not handle OAuth, copy credentials, or forward browser headers. Without the adapter the featured track still works. Production deployments that want live playback must supply their own same-origin read-only endpoint and opt in at build time.
+
+The project license applies to code. Included third-party licenses and notices remain with the assets; the photos and portfolio content are not a stock asset library.

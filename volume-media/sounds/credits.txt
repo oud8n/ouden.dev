@@ -1,0 +1,6 @@
+IBM Model M2 recorded by Anonimski, CC0
+https://commons.wikimedia.org/wiki/File:IBM_M2_sound.ogg
+NEC ECM-S5002 recorded by Darklanlan, CC0
+https://commons.wikimedia.org/wiki/File:Computer_mouse_single_click.ogg
+https://creativecommons.org/publicdomain/zero/1.0/
+Individual transients cut, converted to mono, high-pass filtered and level matched.
