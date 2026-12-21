@@ -384,6 +384,7 @@ function showcase(t){
 }
 
 function selectProject(i){
+ if(i===project)return
  project=i;switchAt=performance.now();dirty=true
 }
 const paper='#f6f3eb',coal='#151513',verm='#d32916',cobalt='#17367b'
@@ -591,7 +592,7 @@ function travel(y,H){
  return quiet?0:Math.min(1,Math.max(-1,(offset+h*.5-y-H*.5)/((h+H)*.5)))
 }
 function cropPrint(im,x,y,W,H,fx=.5,fy=.5,zoom=1,lift=0){
- if(!im.naturalWidth)return
+ if(!im?.naturalWidth)return
  const sc=Math.max(W/im.width,H/im.height)*zoom
  const sw=W/sc,sh=H/sc
  const sy=Math.max(0,Math.min(im.height-sh,(im.height-sh)*fy-lift/sc))
@@ -782,6 +783,16 @@ function photograph(x,y,W,H,t){
   if(performance.now()<petUntil)line('=^･ω･^=',W*.66,H-26,18,ice,'Typewriter','center')
  })
 }
+const goEditFilmSources=[
+ 'assets/train-04-VG70qq2e.webp',
+ 'assets/train-05-B9x_NC72.webp',
+ 'assets/train-06-DmJKUOlD.webp',
+ 'assets/train-07-D7l6Akku.webp',
+ 'assets/train-08-B-hyLqro.webp',
+ 'assets/train-09-CCz303sh.webp',
+ 'assets/train-10-DvYNk9KE.webp'
+]
+let goEditFilm
 function projectPlate(i,x,y,W,H,t){
  plateFrame(x,y,W,H,()=>{
   c.save();c.scale(W/480,H/244)
@@ -794,8 +805,9 @@ function projectPlate(i,x,y,W,H,t){
    slantTag(12,21,96,26,'ビデオ',flash,nightInk,jp)
    burst('GoEdit',12,61,237,80,ice,nightInk,-.07)
    line('ANDROID    4K     720P',15,160,14,flash,'Typewriter')
-   for(let j=0;j<7;j++){
-    cropPrint(frames[(j+3)%frames.length],j*69,190,67,46,.5,.5)
+   goEditFilm??=goEditFilmSources.map(loadPlate)
+   for(let j=0;j<goEditFilm.length;j++){
+    cropPrint(goEditFilm[j],j*69,190,67,46,.5,.5)
     for(let k=0;k<6;k++)rect(j*69+k*11+2,184,6,3,ice)
    }
    const head=quiet?294:37+373*(.5+.5*Math.sin(t*.92))
@@ -1381,7 +1393,7 @@ function historyMove(){
 export function init(settings){
  store=settings;quiet=settings.quiet;loadIcons().catch(()=>{})
  for(const event of ['loadingdone','loadingerror'])document.fonts.addEventListener(event,clearTextMetrics)
- works.forEach((item,i)=>{let img=new Image();img.onload=()=>dirty=true;img.src=item[1];pic[i]=img})
+ pic=works.slice(0,3).map(([,src])=>loadPlate(src))
  for(let event of ['play','pause','error'])audio.addEventListener(event,()=>dirty=true)
  history.scrollRestoration='manual';addEventListener('popstate',historyMove)
 }

@@ -8,6 +8,11 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 export default defineConfig([
   globalIgnores(['dist']),
   {
+    files: ['src/volume/**/*.js'],
+    languageOptions: { globals: globals.browser },
+    rules: { 'no-undef': 'error', 'no-restricted-globals': ['error', 'frames'] },
+  },
+  {
     files: ['**/*.{ts,tsx}'],
     extends: [
       js.configs.recommended,
